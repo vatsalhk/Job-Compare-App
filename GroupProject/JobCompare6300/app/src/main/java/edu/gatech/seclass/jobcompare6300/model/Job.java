@@ -15,9 +15,6 @@ public class Job {
     @PrimaryKey(autoGenerate = true)
     private int id;
 
-    // -------------------------
-    // Basic Information
-    // -------------------------
     private String title;   // e.g., "Software Engineer"
     private String company; // e.g., "ABC Corp"
 
@@ -31,9 +28,6 @@ public class Job {
      */
     private float costOfLiving;  // e.g., 100.0f for standard, 120.0f for a higher COL, etc.
 
-    // -------------------------
-    // Compensation
-    // -------------------------
     /**
      * Yearly salary (base pay).
      * There's no explicit range given, but it should be a valid positive float.
@@ -74,10 +68,6 @@ public class Job {
 
     private float calculatedScore;
 
-    // ------------------------------------------------------------------
-    // Constructors
-    // ------------------------------------------------------------------
-
     public Job() {
         // Default constructor required by Room
     }
@@ -109,9 +99,6 @@ public class Job {
         this.currentJob = currentJob;
     }
 
-    // ------------------------------------------------------------------
-    // ID (Primary Key)
-    // ------------------------------------------------------------------
     public int getId() {
         return id;
     }
@@ -120,9 +107,6 @@ public class Job {
         this.id = id;
     }
 
-    // ------------------------------------------------------------------
-    // Basic Info
-    // ------------------------------------------------------------------
     public String getTitle() {
         return title;
     }
@@ -167,9 +151,6 @@ public class Job {
         this.costOfLiving = Math.max(0, costOfLiving);
     }
 
-    // ------------------------------------------------------------------
-    // Compensation
-    // ------------------------------------------------------------------
     public float getYearlySalary() {
         return yearlySalary;
     }
@@ -253,10 +234,6 @@ public class Job {
     public void setCalculatedScore(float calculatedScore) {
         this.calculatedScore = calculatedScore;
     }
-
-    // ------------------------------------------------------------------
-    // Helper methods for comparison logic
-    // ------------------------------------------------------------------
 
     /**
      * Returns the adjusted yearly salary based on costOfLiving.

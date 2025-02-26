@@ -52,9 +52,6 @@ public class ComparisonSettings {
      */
     private int adoptionWeight = 1;
 
-    // -----------------------------------------------------------------
-    // Constructors
-    // -----------------------------------------------------------------
     public ComparisonSettings() {
         // Default constructor required by Room.
     }
@@ -77,9 +74,6 @@ public class ComparisonSettings {
         this.setAdoptionWeight(adoptionWeight);
     }
 
-    // -----------------------------------------------------------------
-    // Primary Key
-    // -----------------------------------------------------------------
     public int getId() {
         return id;
     }
@@ -88,9 +82,6 @@ public class ComparisonSettings {
         this.id = id;
     }
 
-    // -----------------------------------------------------------------
-    // Remark Name
-    // -----------------------------------------------------------------
     public String getRemarkName() {
         return remarkName;
     }
@@ -99,9 +90,6 @@ public class ComparisonSettings {
         this.remarkName = remarkName;
     }
 
-    // -----------------------------------------------------------------
-    // Weights (0..9)
-    // -----------------------------------------------------------------
     public int getSalaryWeight() {
         return salaryWeight;
     }
@@ -150,9 +138,6 @@ public class ComparisonSettings {
         this.adoptionWeight = clampWeight(adoptionWeight);
     }
 
-    // -----------------------------------------------------------------
-    // Utility: clamp weight to [0..9]
-    // -----------------------------------------------------------------
     private int clampWeight(int w) {
         if (w < 0) {
             return 0;

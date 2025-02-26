@@ -7,7 +7,7 @@ import androidx.room.PrimaryKey;
 /**
  * Represents a job offer, extending from Job.
  * This class is stored in its own "job_offers" table.
- *
+ * <p>
  * Note: Inheritance with Room can be tricky.
  * Here, we simply reuse fields/methods from Job,
  * but also declare a separate primary key (offerId).
@@ -32,10 +32,6 @@ public class JobOffer extends Job {
      * You could also store an enum or string depending on your design.
      */
     private String status;
-
-    // -----------------------------------------------
-    // Constructors
-    // -----------------------------------------------
 
     public JobOffer() {
         // Default constructor required by Room.
@@ -74,10 +70,6 @@ public class JobOffer extends Job {
         this.validUntil = validUntil;
         this.status = status;
     }
-
-    // -----------------------------------------------
-    // Getters & Setters
-    // -----------------------------------------------
 
     public String getOfferSource() {
         return offerSource;

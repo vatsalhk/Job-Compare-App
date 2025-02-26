@@ -15,10 +15,6 @@ import edu.gatech.seclass.jobcompare6300.model.JobOffer;
 @Dao
 public interface JobDao {
 
-    // ----------------------
-    // Job operations
-    // ----------------------
-
     @Insert
     long insertJob(Job job);
 
@@ -36,10 +32,6 @@ public interface JobDao {
 
     @Query("SELECT * FROM jobs")
     List<Job> getAllJobs();
-
-    // ----------------------
-    // JobOffer operations
-    // ----------------------
 
     @Insert
     long insertJobOffer(JobOffer offer);

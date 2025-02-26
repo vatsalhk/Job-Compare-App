@@ -65,7 +65,7 @@ public class JobAdapter extends ArrayAdapter<Job> {
                     finalConvertView.setBackgroundColor(Color.LTGRAY);
                 }
             }
-            notifyDataSetChanged(); // 更新 UI
+            notifyDataSetChanged();
         });
 
         return convertView;

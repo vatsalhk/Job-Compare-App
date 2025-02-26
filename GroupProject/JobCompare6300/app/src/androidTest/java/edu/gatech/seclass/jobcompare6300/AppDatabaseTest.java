@@ -30,7 +30,7 @@ public class AppDatabaseTest {
         Context context = ApplicationProvider.getApplicationContext();
         // Create an in-memory version of the database for testing.
         db = Room.inMemoryDatabaseBuilder(context, AppDatabase.class)
-                .allowMainThreadQueries() // 仅测试时允许在主线程查询，实际生产环境不要这样设置
+                .allowMainThreadQueries()
                 .build();
         jobDao = db.jobDao();
     }
@@ -52,7 +52,6 @@ public class AppDatabaseTest {
         job.setYearlySalary(100000f);
         job.setYearlyBonus(10000f);
         job.setTuitionReimbursement(5000f);
-        // 设置健康保险时会调用 calculateHealthInsurance 进行范围校验
         job.setHealthInsurance(800f);
         job.setEmployeeDiscount(1500f);
         job.setChildAdoptionAssistance(20000f);

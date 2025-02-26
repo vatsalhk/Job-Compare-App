@@ -31,7 +31,7 @@ import edu.gatech.seclass.jobcompare6300.manager.ComparisonManager;
 //            return insets;
 //        });
 //
-//        // ✅ fetch the button from the layout
+//        // fetch the button from the layout
 //        Button testDbButton = findViewById(R.id.test_db_button);
 //        testDbButton.setOnClickListener(v -> {
 //            Intent intent = new Intent(MainActivity.this, TestDatabaseActivity.class);
@@ -85,7 +85,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * chekc whether there is a current job or two job offers to compare
+     * check whether there is a current job or two job offers to compare
      * if there is not, disable the "Compare Jobs" button
      */
     private void checkJobDbAndEnableComparison() {
