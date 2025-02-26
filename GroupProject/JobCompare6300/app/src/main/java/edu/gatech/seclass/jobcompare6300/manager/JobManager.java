@@ -1,0 +1,67 @@
+package edu.gatech.seclass.jobcompare6300.manager;
+
+import android.content.Context;
+
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+
+import edu.gatech.seclass.jobcompare6300.data.AppDatabase;
+import edu.gatech.seclass.jobcompare6300.data.JobDao;
+import edu.gatech.seclass.jobcompare6300.model.Job;
+
+public class JobManager {
+    private static JobManager instance;
+    private final JobDao jobDao;
+    private final ExecutorService executor;
+
+    private JobManager(Context context) {
+        AppDatabase db = AppDatabase.getInstance(context);
+        this.jobDao = db.jobDao();
+        this.executor = db.getDatabaseExecutor();
+    }
+
+    public static synchronized JobManager getInstance(Context context) {
+        if (instance == null) {
+            instance = new JobManager(context.getApplicationContext());
+        }
+        return instance;
+    }
+
+    public void insertJob(Job job) {
+        executor.execute(() -> jobDao.insertJob(job));
+    }
+
+
+    public void updateJob(Job job) {
+        executor.execute(() -> jobDao.updateJob(job));
+    }
+
+    public void deleteJob(Job job) {
+        executor.execute(() -> jobDao.deleteJob(job));
+    }
+
+    public void getCurrentJob(DataCallback<Job> callback) {
+        executor.execute(() -> {
+            Job job = jobDao.getCurrentJob();
+            callback.onDataLoaded(job);
+        });
+    }
+
+    public void getSingleJob(int jobId, DataCallback<Job> callback) {
+        executor.execute(() -> {
+            Job job = jobDao.getJobById(jobId);
+            callback.onDataLoaded(job);
+        });
+    }
+
+    public void getAllJobs(DataCallback<List<Job>> callback) {
+        executor.execute(() -> {
+            List<Job> jobs = jobDao.getAllJobs();
+            callback.onDataLoaded(jobs);
+        });
+    }
+
+    public interface DataCallback<T> {
+        void onDataLoaded(T data);
+    }
+}

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:padding="12dp"
+    android:gravity="center_vertical"
+    android:background="@android:color/white">
+
+    <!-- Job Title -->
+    <TextView
+        android:id="@+id/job_title"
+        android:layout_width="0dp"
+        android:layout_weight="2"
+        android:layout_height="wrap_content"
+        android:text="Job Title"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:paddingEnd="8dp" />
+
+    <!-- Company Name -->
+    <TextView
+        android:id="@+id/job_company"
+        android:layout_width="0dp"
+        android:layout_weight="2"
+        android:layout_height="wrap_content"
+        android:text="Company Name"
+        android:textSize="14sp"
+        android:textColor="@android:color/darker_gray"
+        android:paddingEnd="8dp" />
+
+    <!-- Score -->
+    <TextView
+        android:id="@+id/job_score"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:text="Score: 90.5"
+        android:textSize="14sp"
+        android:textColor="@android:color/holo_blue_dark"
+        android:gravity="end"
+        android:paddingEnd="12dp" />
+
+    <!-- Space to separate Score and CheckBox -->
+    <Space
+        android:layout_width="88dp"
+        android:layout_height="wrap_content" />
+
+    <!-- CheckBox -->
+    <CheckBox
+        android:id="@+id/job_checkbox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical"
+        android:focusable="false"
+        android:clickable="false" />
+</LinearLayout>
+
+

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Job Comparison Results"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:gravity="center"
+            android:layout_gravity="center"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Comparison Table -->
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stretchColumns="1,2"
+            android:background="@android:color/darker_gray">
+
+            <!-- Header Row -->
+            <TableRow android:background="@android:color/white">
+                <TextView android:text="Attribute"
+                    android:textStyle="bold"
+                    android:padding="8dp"
+                    android:gravity="center"/>
+                <TextView android:id="@+id/job1_title"
+                    android:text="Job 1"
+                    android:textStyle="bold"
+                    android:padding="8dp"
+                    android:gravity="center"/>
+                <TextView android:id="@+id/job2_title"
+                    android:text="Job 2"
+                    android:textStyle="bold"
+                    android:padding="8dp"
+                    android:gravity="center"/>
+            </TableRow>
+
+            <View android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@android:color/darker_gray"/>
+
+            <!-- Table Content -->
+            <TableRow android:background="@android:color/white">
+                <TextView android:text="Company" android:padding="8dp"/>
+                <TextView android:id="@+id/job1_company" android:padding="8dp"/>
+                <TextView android:id="@+id/job2_company" android:padding="8dp"/>
+            </TableRow>
+
+            <View android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@android:color/darker_gray"/>
+
+            <!-- Table Content -->
+            <TableRow android:background="@android:color/white">
+                <TextView android:text="Title" android:padding="8dp"/>
+                <TextView android:id="@+id/job1_company" android:padding="8dp"/>
+                <TextView android:id="@+id/job2_company" android:padding="8dp"/>
+            </TableRow>
+
+            <View android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@android:color/darker_gray"/>
+
+            <TableRow android:background="@android:color/white">
+                <TextView android:text="Location" android:padding="8dp"/>
+                <TextView android:id="@+id/job1_location" android:padding="8dp"/>
+                <TextView android:id="@+id/job2_location" android:padding="8dp"/>
+            </TableRow>
+
+            <View android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@android:color/darker_gray"/>
+
+            <TableRow android:background="@android:color/white">
+                <TextView android:text="Salary (Adj.)" android:padding="8dp"/>
+                <TextView android:id="@+id/job1_salary" android:padding="8dp"/>
+                <TextView android:id="@+id/job2_salary" android:padding="8dp"/>
+            </TableRow>
+
+            <View android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@android:color/darker_gray"/>
+
+            <TableRow android:background="@android:color/white">
+                <TextView android:text="Bonus (Adj.)" android:padding="8dp"/>
+                <TextView android:id="@+id/job1_bonus" android:padding="8dp"/>
+                <TextView android:id="@+id/job2_bonus" android:padding="8dp"/>
+            </TableRow>
+
+            <View android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@android:color/darker_gray"/>
+
+            <TableRow android:background="@android:color/white">
+                <TextView android:text="Tuition Reimb." android:padding="8dp"/>
+                <TextView android:id="@+id/job1_tr" android:padding="8dp"/>
+                <TextView android:id="@+id/job2_tr" android:padding="8dp"/>
+            </TableRow>
+
+            <View android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@android:color/darker_gray"/>
+
+            <TableRow android:background="@android:color/white">
+                <TextView android:text="Health Ins." android:padding="8dp"/>
+                <TextView android:id="@+id/job1_hi" android:padding="8dp"/>
+                <TextView android:id="@+id/job2_hi" android:padding="8dp"/>
+            </TableRow>
+
+            <View android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@android:color/darker_gray"/>
+
+            <TableRow android:background="@android:color/white">
+                <TextView android:text="Employee Discount" android:padding="8dp"/>
+                <TextView android:id="@+id/job1_epsd" android:padding="8dp"/>
+                <TextView android:id="@+id/job2_epsd" android:padding="8dp"/>
+            </TableRow>
+
+            <View android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@android:color/darker_gray"/>
+
+            <TableRow android:background="@android:color/white">
+                <TextView android:text="Child Adoption" android:padding="8dp"/>
+                <TextView android:id="@+id/job1_caa" android:padding="8dp"/>
+                <TextView android:id="@+id/job2_caa" android:padding="8dp"/>
+            </TableRow>
+
+            <View android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@android:color/darker_gray"/>
+
+            <!-- Job Score -->
+            <TableRow android:background="@android:color/white">
+                <TextView android:text="Job Score (JS)" android:textStyle="bold" android:padding="8dp"/>
+                <TextView android:id="@+id/job1_score" android:textStyle="bold" android:padding="8dp"/>
+                <TextView android:id="@+id/job2_score" android:textStyle="bold" android:padding="8dp"/>
+            </TableRow>
+
+            <View android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@android:color/darker_gray"/>
+
+        </TableLayout>
+
+        <!-- Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="16dp">
+
+            <Button
+                android:id="@+id/btn_compare_again"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="Return to Main Menu"
+                android:backgroundTint="@android:color/holo_blue_light"
+                android:textColor="@color/white"
+                android:padding="12dp"
+                android:layout_marginEnd="8dp"/>
+
+            <Button
+                android:id="@+id/btn_return_main_menu"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="Compare Again"
+                android:backgroundTint="@android:color/holo_green_light"
+                android:textColor="@color/white"
+                android:padding="12dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
