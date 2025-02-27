@@ -7,6 +7,7 @@ import androidx.room.RoomDatabase;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import android.content.Context;
+import android.util.Log;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -29,7 +30,9 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract SettingsDao settingsDao();
 
     public static synchronized AppDatabase getInstance(Context context) {
+        Log.d("AppDatabase", "getInstance: " + context.getApplicationContext().getDatabasePath("job_compare_db").getAbsolutePath());
         if (instance == null) {
+            Log.d("AppDatabase", "Creating new database instance");
             instance = Room.databaseBuilder(context.getApplicationContext(),
                             AppDatabase.class, "job_compare_db")
                     .addCallback(new Callback() {
@@ -37,13 +40,22 @@ public abstract class AppDatabase extends RoomDatabase {
                         public void onCreate(@NonNull SupportSQLiteDatabase db) {
                             super.onCreate(db);
                             databaseWriteExecutor.execute(() -> {
+                                Log.d("AppDatabase", "Inserting default settings and basic jobs");
                                 insertDefaultSettings(getInstance(context).settingsDao());
+                                insertBasicJobs(getInstance(context).jobDao());
                             });
                         }
                     })
                     .fallbackToDestructiveMigration() // TODO: Remove this line before production, it will delete all data
                     .build();
         }
+
+        Log.d("AppDatabase", "Initializing database with default settings and basic jobs if db is empty");
+        databaseWriteExecutor.execute(() -> {
+            insertDefaultSettings(instance.settingsDao());
+            insertBasicJobs(instance.jobDao());
+        });
+
         return instance;
     }
 
@@ -63,5 +75,45 @@ public abstract class AppDatabase extends RoomDatabase {
             defaultSettings.setAdoptionWeight(2);
             settingsDao.insertSettings(defaultSettings);
         }
+    }
+
+    private static void insertBasicJobs(JobDao jobsDao) {
+        // if jobs in db is less than 2, insert basic jobs to activate the comparison
+        if (jobsDao.getAllJobs().size() < 2) {
+            Job job1 = new Job();
+            job1.setTitle("Software Engineer");
+            job1.setCompany("Google");
+            job1.setCity("San Francisco");
+            job1.setState("CA");
+            job1.setCostOfLiving(158);
+            job1.setYearlySalary(120000);
+            job1.setYearlyBonus(20000);
+            job1.setTuitionReimbursement(5000);
+            job1.setHealthInsurance(10000);
+            job1.setEmployeeDiscount(1000);
+            job1.setChildAdoptionAssistance(2000);
+
+            jobsDao.insertJob(job1);
+
+            if (jobsDao.getAllJobs().size() >= 2) {
+                return;
+            }
+
+            Job job2 = new Job();
+            job2.setTitle("Software Engineer");
+            job2.setCompany("Amazon");
+            job2.setCity("Seattle");
+            job2.setState("WA");
+            job2.setCostOfLiving(118);
+            job2.setYearlySalary(110000);
+            job2.setYearlyBonus(15000);
+            job2.setTuitionReimbursement(4000);
+            job2.setHealthInsurance(8000);
+            job2.setEmployeeDiscount(800);
+            job2.setChildAdoptionAssistance(1500);
+
+            jobsDao.insertJob(job2);
+        }
+
     }
 }

@@ -2,6 +2,7 @@ package edu.gatech.seclass.jobcompare6300.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -48,7 +49,11 @@ public class CompareJobsActivity extends AppCompatActivity {
             if (selectedJobs.size() == 2) {
                 Intent intent = new Intent(CompareJobsActivity.this, CompareResultActivity.class);
                 intent.putExtra("job1", selectedJobs.get(0).getId());
+                intent.putExtra("job1Score", selectedJobs.get(0).getCalculatedScore());
+                Log.d("CompareJobsActivity", "Job 1 ID: " + selectedJobs.get(0).getId() + ", Score: " + selectedJobs.get(0).getCalculatedScore());
                 intent.putExtra("job2", selectedJobs.get(1).getId());
+                intent.putExtra("job2Score", selectedJobs.get(1).getCalculatedScore());
+                Log.d("CompareJobsActivity", "Job 2 ID: " + selectedJobs.get(1).getId() + ", Score: " + selectedJobs.get(1).getCalculatedScore());
                 startActivity(intent);
             } else {
                 Toast.makeText(this, "Please select exactly 2 jobs for comparison", Toast.LENGTH_SHORT).show();

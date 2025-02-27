@@ -15,7 +15,7 @@
     <string name="cancel">Cancel</string>
     <string name="job_comparison_app">Job Comparison App</string>
     <string name="edit_current_job_details">Edit Current Job Details</string>
-    <string name="enter_job_offers">Enter Job Offers</string>
-    <string name="adjust_comparison_settings">Adjust Comparison Settings</string>
+    <string name="enter_job_offer">Enter Job Offer</string>
+    <string name="adjust_comparison_setting">Adjust Comparison Setting</string>
     <string name="compare_job_offers">Compare Job Offers</string>
 </resources>

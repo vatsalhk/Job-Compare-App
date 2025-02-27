@@ -61,7 +61,7 @@ public class MainActivity extends AppCompatActivity {
         btnEditCurrentJob = findViewById(R.id.btn_edit_current_job);
         btnEnterJobOffer = findViewById(R.id.btn_enter_job_offer);
         btnSettings = findViewById(R.id.btn_settings);
-        btnCompareJobs = findViewById(R.id.btn_compare_jobs);
+        btnCompareJobs = findViewById(R.id.btn_compare_job_offers);
 
         // enter "Edit Current Job" page
         btnEditCurrentJob.setOnClickListener(v -> {
@@ -78,6 +78,12 @@ public class MainActivity extends AppCompatActivity {
         // enter "Settings" page
         btnSettings.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, AdjustSettingsActivity.class);
+            startActivity(intent);
+        });
+
+        // enter "View Job Offers" page
+        btnCompareJobs.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, CompareJobsActivity.class);
             startActivity(intent);
         });
 

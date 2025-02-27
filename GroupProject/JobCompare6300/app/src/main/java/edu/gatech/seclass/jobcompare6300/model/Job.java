@@ -13,7 +13,7 @@ import androidx.room.PrimaryKey;
 public class Job {
 
     @PrimaryKey(autoGenerate = true)
-    private int id;
+    private long id;
 
     private String title;   // e.g., "Software Engineer"
     private String company; // e.g., "ABC Corp"
@@ -99,11 +99,11 @@ public class Job {
         this.currentJob = currentJob;
     }
 
-    public int getId() {
+    public long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(long id) {
         this.id = id;
     }
 

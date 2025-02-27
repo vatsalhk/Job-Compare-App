@@ -72,7 +72,7 @@ public class ComparisonManager {
         });
     }
 
-    public void compareJobWithCurrent(int jobId, DataCallback<JobComparison.JobComparisonResult> callback) {
+    public void compareJobWithCurrent(long jobId, DataCallback<JobComparison.JobComparisonResult> callback) {
         executor.execute(() -> {
             Job job = jobDao.getJobById(jobId);
             Job currentJob = jobDao.getCurrentJob();
@@ -89,12 +89,12 @@ public class ComparisonManager {
 
             JobComparison jobComparison = new JobComparison(settings);
 
-            JobComparison.JobComparisonResult result = jobComparison.compareTwoJobs(job, currentJob);
+            JobComparison.JobComparisonResult result = jobComparison.compareTwoJobs(currentJob, job);
             callback.onDataLoaded(result);
         });
     }
 
-    public void compareTwoJobs(int jobId1, int jobId2, DataCallback<JobComparison.JobComparisonResult> callback) {
+    public void compareTwoJobs(long jobId1, long jobId2, DataCallback<JobComparison.JobComparisonResult> callback) {
         executor.execute(() -> {
             Job job1 = jobDao.getJobById(jobId1);
             Job job2 = jobDao.getJobById(jobId2);

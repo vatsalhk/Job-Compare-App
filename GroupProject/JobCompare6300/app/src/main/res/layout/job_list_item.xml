@@ -26,25 +26,24 @@
         android:layout_weight="2"
         android:layout_height="wrap_content"
         android:text="Company Name"
-        android:textSize="14sp"
-        android:textColor="@android:color/darker_gray"
+        android:textSize="16sp"
+        android:textColor="@color/dark_gray"
         android:paddingEnd="8dp" />
 
     <!-- Score -->
     <TextView
         android:id="@+id/job_score"
         android:layout_width="0dp"
-        android:layout_weight="1"
+        android:layout_weight="2"
         android:layout_height="wrap_content"
         android:text="Score: 90.5"
-        android:textSize="14sp"
+        android:textSize="16sp"
         android:textColor="@android:color/holo_blue_dark"
-        android:gravity="end"
-        android:paddingEnd="12dp" />
+        android:paddingEnd="4dp" />
 
     <!-- Space to separate Score and CheckBox -->
     <Space
-        android:layout_width="88dp"
+        android:layout_width="8dp"
         android:layout_height="wrap_content" />
 
     <!-- CheckBox -->

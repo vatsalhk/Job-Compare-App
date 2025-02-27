@@ -2,6 +2,7 @@ package edu.gatech.seclass.jobcompare6300.ui;
 
 import android.annotation.SuppressLint;
 import android.content.Intent;
+import android.util.Log;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.Button;
@@ -9,6 +10,8 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.concurrent.Callable;
 
 import edu.gatech.seclass.jobcompare6300.R;
 import edu.gatech.seclass.jobcompare6300.manager.ComparisonManager;
@@ -22,6 +25,8 @@ public class EnterJobOfferActivity extends AppCompatActivity {
 
     private JobManager jobManager;
     private Job currentJob;
+
+    private boolean saved = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,9 +52,16 @@ public class EnterJobOfferActivity extends AppCompatActivity {
         btnAnotherOffer = findViewById(R.id.btn_another_offer);
         btnCompare = findViewById(R.id.btn_compare);
 
-//        loadCurrentJob();
+        loadCurrentJob();
 
-        btnSave.setOnClickListener(v -> saveJobOffer());
+        btnSave.setOnClickListener(v -> {
+            if (validateInput()) {
+                saveJobOffer();
+                if (saved) {
+                    finish();
+                }
+            }
+        });
 
         btnCancel.setOnClickListener(v -> finish());
 
@@ -64,40 +76,35 @@ public class EnterJobOfferActivity extends AppCompatActivity {
             healthInsuranceInput.setText("");
             employeeDiscountInput.setText("");
             childAdoptionInput.setText("");
+            saved = false;
         });
 
-        btnCompare.setEnabled(currentJob != null);
+//        btnCompare.setEnabled(currentJob != null);
 
         btnCompare.setOnClickListener(v -> {
+            Log.d("EnterJobOfferActivity", "Comparing jobs");
             if (currentJob != null && validateInput()) {
-                Intent intent = new Intent(EnterJobOfferActivity.this, CompareJobsActivity.class);
+                long jobId = saveJobOffer();
+                Intent intent = new Intent(EnterJobOfferActivity.this, CompareResultActivity.class);
 
-                // put the current job data into the intent
-                intent.putExtra("currentJobTitle", currentJob.getTitle());
-                intent.putExtra("currentJobCompany", currentJob.getCompany());
-                intent.putExtra("currentJobLocation", currentJob.getCity() + ", " + currentJob.getState());
-                intent.putExtra("currentJobCostOfLiving", currentJob.getCostOfLiving());
-                intent.putExtra("currentJobSalary", currentJob.getYearlySalary());
-                intent.putExtra("currentJobBonus", currentJob.getYearlyBonus());
-                intent.putExtra("currentJobTuition", currentJob.getTuitionReimbursement());
-                intent.putExtra("currentJobHealthInsurance", currentJob.getHealthInsurance());
-                intent.putExtra("currentJobEmployeeDiscount", currentJob.getEmployeeDiscount());
-                intent.putExtra("currentJobChildAdoption", currentJob.getChildAdoptionAssistance());
+                intent.putExtra("job1", currentJob.getId());
+                intent.putExtra("job2", jobId);
 
-                // put the new job data into the intent
-                intent.putExtra("newJobTitle", titleInput.getText().toString());
-                intent.putExtra("newJobCompany", companyInput.getText().toString());
-                intent.putExtra("newJobLocation", locationInput.getText().toString());
-                intent.putExtra("newJobCostOfLiving", Float.parseFloat(costOfLivingInput.getText().toString()));
-                intent.putExtra("newJobSalary", Float.parseFloat(salaryInput.getText().toString()));
-                intent.putExtra("newJobBonus", Float.parseFloat(bonusInput.getText().toString()));
-                intent.putExtra("newJobTuition", Float.parseFloat(tuitionInput.getText().toString()));
-                intent.putExtra("newJobHealthInsurance", Float.parseFloat(healthInsuranceInput.getText().toString()));
-                intent.putExtra("newJobEmployeeDiscount", Float.parseFloat(employeeDiscountInput.getText().toString()));
-                intent.putExtra("newJobChildAdoption", Float.parseFloat(childAdoptionInput.getText().toString()));
+                ComparisonManager.getInstance(this).compareJobWithCurrent(jobId, result -> {
+                    if (result != null) {
+                        Log.d("EnterJobOfferActivity", "Comparison result: " + result);
+                        Log.d("EnterJobOfferActivity", "Job 1: " + result.job1Score() + ", Job 2: " + result.job2Score());
+                        intent.putExtra("job1Score", result.job1Score());
+                        intent.putExtra("job2Score", result.job2Score());
 
-                startActivity(intent);
+                        Log.d("EnterJobOfferActivity", "Starting CompareResultActivity");
+                        startActivity(intent);
+                    } else {
+                        Log.d("EnterJobOfferActivity", "Comparison failed");
+                    }
+                });
             } else {
+                Log.d("EnterJobOfferActivity", "No current job to compare or input validation failed");
                 if (currentJob == null) {
                     Toast.makeText(EnterJobOfferActivity.this, "No current job to compare!", Toast.LENGTH_SHORT).show();
                 } else {
@@ -110,11 +117,24 @@ public class EnterJobOfferActivity extends AppCompatActivity {
     }
 
 
+    private void loadCurrentJob() {
+        Log.d("EnterJobOfferActivity", "Loading current job from database");
+        jobManager.getCurrentJob(job -> {
+            if (job != null) {
+                Log.d("EnterJobOfferActivity", "Current job found: " + job.getTitle());
+                currentJob = job;
+            } else {
+                Log.d("EnterJobOfferActivity", "No current job found");
+                btnCompare.setEnabled(false);
+            }
+        });
+    }
+
+
     /**
      * save the job offer data to the database
      */
-    private void saveJobOffer() {
-        if (!validateInput()) return;
+    private long saveJobOffer() {
 
         String title = titleInput.getText().toString();
         String company = companyInput.getText().toString();
@@ -131,10 +151,14 @@ public class EnterJobOfferActivity extends AppCompatActivity {
 
         Job job = new Job(title, company, city, state, costOfLiving, salary, bonus, tuition, healthInsurance, employeeDiscount, childAdoption, false);
 
-        jobManager.insertJob(job);
+        jobManager.insertJob(job, id -> {
+            job.setId(id);
+            Log.d("EnterJobOfferActivity", "Job offer saved with ID: " + id);
+        });
 
         Toast.makeText(this, "Current job offer saved!", Toast.LENGTH_SHORT).show();
-        finish();
+        saved = true;
+        return job.getId();
     }
 
     /**

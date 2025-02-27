@@ -42,7 +42,7 @@
         android:id="@+id/btn_enter_job_offer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/enter_job_offers"
+        android:text="@string/enter_job_offer"
         android:backgroundTint="@color/black"
         android:textColor="@color/white"
         android:padding="12dp"
@@ -52,14 +52,14 @@
         android:id="@+id/btn_settings"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/adjust_comparison_settings"
+        android:text="@string/adjust_comparison_setting"
         android:backgroundTint="@color/black"
         android:textColor="@color/white"
         android:padding="12dp"
         android:layout_marginBottom="8dp" />
 
     <Button
-        android:id="@+id/btn_compare_jobs"
+        android:id="@+id/btn_compare_job_offers"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/compare_job_offers"

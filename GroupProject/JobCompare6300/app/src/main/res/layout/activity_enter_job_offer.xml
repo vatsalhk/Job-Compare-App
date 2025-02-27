@@ -166,8 +166,8 @@
                 android:text="Compare with Current Job"
                 android:backgroundTint="@android:color/holo_blue_dark"
                 android:textColor="@color/white"
-                android:padding="12dp"
-                android:enabled="false" />
+                android:padding="12dp" />
+            <!--                android:enabled="false" />-->
         </LinearLayout>
 
     </LinearLayout>

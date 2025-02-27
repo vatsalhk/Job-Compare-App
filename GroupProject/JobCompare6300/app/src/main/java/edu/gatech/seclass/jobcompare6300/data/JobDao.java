@@ -28,7 +28,7 @@ public interface JobDao {
     Job getCurrentJob();
 
     @Query("SELECT * FROM jobs WHERE id = :jobId")
-    Job getJobById(int jobId);
+    Job getJobById(long jobId);
 
     @Query("SELECT * FROM jobs")
     List<Job> getAllJobs();

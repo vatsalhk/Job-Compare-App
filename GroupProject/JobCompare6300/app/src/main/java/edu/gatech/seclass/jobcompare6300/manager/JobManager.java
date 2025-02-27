@@ -31,9 +31,22 @@ public class JobManager {
         executor.execute(() -> jobDao.insertJob(job));
     }
 
+    public void insertJob(Job job, DataCallback<Long> callback) {
+        executor.execute(() -> {
+            long id = jobDao.insertJob(job);
+            callback.onDataLoaded(id);
+        });
+    }
 
     public void updateJob(Job job) {
         executor.execute(() -> jobDao.updateJob(job));
+    }
+
+    public void updateJob(Job job, DataCallback<Integer> callback) {
+        executor.execute(() -> {
+            int rowsAffected = jobDao.updateJob(job);
+            callback.onDataLoaded(rowsAffected);
+        });
     }
 
     public void deleteJob(Job job) {
@@ -47,7 +60,7 @@ public class JobManager {
         });
     }
 
-    public void getSingleJob(int jobId, DataCallback<Job> callback) {
+    public void getJobById(long jobId, DataCallback<Job> callback) {
         executor.execute(() -> {
             Job job = jobDao.getJobById(jobId);
             callback.onDataLoaded(job);

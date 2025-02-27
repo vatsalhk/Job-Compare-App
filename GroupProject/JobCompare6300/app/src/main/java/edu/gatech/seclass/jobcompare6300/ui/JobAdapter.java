@@ -40,7 +40,7 @@ public class JobAdapter extends ArrayAdapter<Job> {
 
         titleView.setText(job.getTitle());
         companyView.setText(job.getCompany());
-        scoreView.setText(String.format("Score: %.1f", job.getCalculatedScore()));
+        scoreView.setText(String.format("%.1f", job.getCalculatedScore()));
 
         // set background color and checkbox state based on selection
         if (selectedJobs.contains(job)) {

@@ -11,16 +11,15 @@ public class JobComparison {
     }
 
     public JobComparisonResult compareTwoJobs(Job job1, Job job2) {
-        double score1 = jobRanker.calculateScore(job1);
-        double score2 = jobRanker.calculateScore(job2);
-        return score1 > score2 ? new JobComparisonResult(job1, score1, job2, score2) :
-                new JobComparisonResult(job2, score2, job1, score1);
+        float score1 = jobRanker.calculateScore(job1);
+        float score2 = jobRanker.calculateScore(job2);
+        return new JobComparisonResult(job1, score1, job2, score2);
     }
 
     /**
      * Job comparison result encapsulation class
      */
-    public record JobComparisonResult(Job job1, double job1Score, Job job2, double job2Score) {
+    public record JobComparisonResult(Job job1, float job1Score, Job job2, float job2Score) {
     }
 }
 
