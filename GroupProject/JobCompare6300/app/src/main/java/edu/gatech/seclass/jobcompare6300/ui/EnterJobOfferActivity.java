@@ -63,7 +63,12 @@ public class EnterJobOfferActivity extends AppCompatActivity {
             }
         });
 
-        btnCancel.setOnClickListener(v -> finish());
+        btnCancel.setOnClickListener(v -> {
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+            finish();
+        });
 
         btnAnotherOffer.setOnClickListener(v -> {
             titleInput.setText("");
@@ -120,13 +125,16 @@ public class EnterJobOfferActivity extends AppCompatActivity {
     private void loadCurrentJob() {
         Log.d("EnterJobOfferActivity", "Loading current job from database");
         jobManager.getCurrentJob(job -> {
-            if (job != null) {
-                Log.d("EnterJobOfferActivity", "Current job found: " + job.getTitle());
-                currentJob = job;
-            } else {
-                Log.d("EnterJobOfferActivity", "No current job found");
-                btnCompare.setEnabled(false);
-            }
+            runOnUiThread(() -> {
+                if (job != null) {
+                    Log.d("EnterJobOfferActivity", "Current job found: " + job.getTitle());
+                    currentJob = job;
+                    btnCompare.setEnabled(true);
+                } else {
+                    Log.d("EnterJobOfferActivity", "No current job found");
+                    btnCompare.setEnabled(false);
+                }
+            });
         });
     }
 

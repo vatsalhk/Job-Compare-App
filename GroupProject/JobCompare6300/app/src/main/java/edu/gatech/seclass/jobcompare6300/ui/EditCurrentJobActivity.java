@@ -1,6 +1,7 @@
 package edu.gatech.seclass.jobcompare6300.ui;
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.Button;
@@ -49,7 +50,12 @@ public class EditCurrentJobActivity extends AppCompatActivity {
 
         btnSave.setOnClickListener(v -> saveCurrentJob());
 
-        btnCancel.setOnClickListener(v -> finish());
+        btnCancel.setOnClickListener(v -> {
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+            startActivity(intent);
+            finish();
+        });
 
         btnClear.setOnClickListener(v -> {
             titleInput.setText("");
