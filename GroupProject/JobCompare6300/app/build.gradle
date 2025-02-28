@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace 'edu.gatech.seclass.jobcompare6300'
-    compileSdk 35
+    compileSdk 34
 
     defaultConfig {
         applicationId "edu.gatech.seclass.jobcompare6300"
@@ -37,7 +37,9 @@ dependencies {
 
     implementation libs.appcompat
     implementation libs.material
-    implementation libs.activity
+//    implementation libs.activity
+    implementation 'androidx.activity:activity:1.9.0'
+
     implementation libs.constraintlayout
 
     implementation 'androidx.room:room-runtime:2.5.2'
