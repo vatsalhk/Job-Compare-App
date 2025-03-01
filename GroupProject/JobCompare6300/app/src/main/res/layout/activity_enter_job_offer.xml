@@ -41,15 +41,16 @@
             android:layout_marginTop="8dp" />
 
         <!-- Location -->
+
+        <!-- Cost of living -->
         <EditText
             android:id="@+id/location"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:hint="Location (City, State)"
-            android:inputType="textCapWords"
-            android:layout_marginTop="8dp" />
+            android:inputType="textCapWords" />
 
-        <!-- Cost of living -->
         <EditText
             android:id="@+id/cost_of_living"
             android:layout_width="match_parent"
@@ -122,13 +123,13 @@
             <Button
                 android:id="@+id/btn_cancel"
                 android:layout_width="0dp"
-                android:layout_weight="1"
                 android:layout_height="wrap_content"
-                android:text="Cancel"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
                 android:backgroundTint="@android:color/darker_gray"
-                android:textColor="@color/black"
                 android:padding="12dp"
-                android:layout_marginEnd="8dp" />
+                android:text="Cancel"
+                android:textColor="@color/black" />
 
             <Button
                 android:id="@+id/btn_save"

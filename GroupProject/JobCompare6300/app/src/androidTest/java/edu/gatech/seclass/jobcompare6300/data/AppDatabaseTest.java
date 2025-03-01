@@ -1,4 +1,4 @@
-package edu.gatech.seclass.jobcompare6300;
+package edu.gatech.seclass.jobcompare6300.data;
 
 import static org.junit.Assert.assertEquals;
 
@@ -15,8 +15,6 @@ import org.junit.runner.RunWith;
 
 import java.util.List;
 
-import edu.gatech.seclass.jobcompare6300.data.AppDatabase;
-import edu.gatech.seclass.jobcompare6300.data.JobDao;
 import edu.gatech.seclass.jobcompare6300.model.Job;
 
 @RunWith(AndroidJUnit4.class)
