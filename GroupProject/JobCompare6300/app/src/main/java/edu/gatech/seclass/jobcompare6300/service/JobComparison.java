@@ -15,6 +15,8 @@ public class JobComparison {
         return new JobComparisonResult(job1, score1, job2, score2);
     }
 
+
+
     /**
      * Job comparison result encapsulation class
      */

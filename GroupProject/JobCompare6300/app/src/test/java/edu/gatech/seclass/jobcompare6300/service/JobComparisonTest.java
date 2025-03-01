@@ -20,8 +20,12 @@ public class JobComparisonTest {
      *
      * **/
 
+    /**
+     * Positive test: compare two valid jobs, then verify the generated comparison results with expected scores.
+     */
+
     @Test
-    public void testGenerateComparison(){
+    public void testGenerateComparisonPositive(){
 
         ComparisonSettings settings = new ComparisonSettings();
         JobComparison jobComparison = new JobComparison(settings);
@@ -85,6 +89,30 @@ public class JobComparisonTest {
         assertEquals("Job2 in result should be job3", job3, result23.job2());
         assertEquals("Job2 score should be as expected", expectedJob2Score, result23.job1Score(), 0.1f);
         assertEquals("Job3 score should be as expected", expectedJob3Score, result23.job2Score(), 0.1f);
+
+
+    }
+
+    /**
+     * Negative test: When one of the jobs is null, the comparison should result in a NullPointerException.
+     *
+     */
+    @Test(expected = NullPointerException.class)
+    public void testGenerateComparisonNegative(){
+        ComparisonSettings settings = new ComparisonSettings();
+        JobComparison jobComparison = new JobComparison(settings);
+
+        Job validJob = new Job();
+        validJob.setYearlySalary(30000f);
+        validJob.setYearlyBonus(0);
+        validJob.setTuitionReimbursement(0);
+        validJob.setHealthInsurance(1000);
+        validJob.setEmployeeDiscount(0);
+        validJob.setChildAdoptionAssistance(0);
+        validJob.setCostOfLiving(100f);
+
+        jobComparison.compareTwoJobs(validJob, null);
+
 
 
     }
