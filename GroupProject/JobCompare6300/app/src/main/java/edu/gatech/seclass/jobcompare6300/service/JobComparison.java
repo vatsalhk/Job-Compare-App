@@ -1,5 +1,4 @@
 package edu.gatech.seclass.jobcompare6300.service;
-
 import edu.gatech.seclass.jobcompare6300.model.Job;
 import edu.gatech.seclass.jobcompare6300.model.ComparisonSettings;
 
