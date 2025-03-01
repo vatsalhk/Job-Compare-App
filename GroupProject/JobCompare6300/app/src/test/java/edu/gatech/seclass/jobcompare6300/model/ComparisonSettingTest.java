@@ -70,9 +70,31 @@ ComparisonSettingTest {
         assertEquals(9, settings.getBonusWeight());
         assertEquals(8, settings.getAdoptionWeight());
 
+    }
 
+    /**
+     * negative test: parameter clamping
+     * verify that out of bound values will be clamped to the correct range.
+     */
+    @Test
+    public void testAttributeUpdateNegative(){
+        ComparisonSettings settings = new ComparisonSettings();
 
+        // Set initial weight values
+        settings.setSalaryWeight(-5);
+        settings.setBonusWeight(10);
+        settings.setTuitionWeight(-10);
+        settings.setHealthInsuranceWeight(15);
+        settings.setDiscountWeight(-6);
+        settings.setAdoptionWeight(100);
 
+        // Assert
+        assertEquals("Salary weight should be clamped to 0", 0, settings.getSalaryWeight());
+        assertEquals("Bonus weight should be clamped to 9", 9, settings.getBonusWeight());
+        assertEquals("Tuition weight should be clamped to 0", 0, settings.getTuitionWeight());
+        assertEquals("Health insurance weight should be clamped to 9", 9, settings.getHealthInsuranceWeight());
+        assertEquals("Discount weight should be clamped to 0", 0, settings.getDiscountWeight());
+        assertEquals("Adoption weight should be clamped to 9", 9, settings.getAdoptionWeight());
     }
 
 }
