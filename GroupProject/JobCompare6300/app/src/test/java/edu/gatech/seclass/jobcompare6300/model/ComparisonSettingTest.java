@@ -89,12 +89,12 @@ ComparisonSettingTest {
         settings.setAdoptionWeight(100);
 
         // Assert
-        assertEquals("Salary weight should be clamped to 0", 0, settings.getSalaryWeight());
-        assertEquals("Bonus weight should be clamped to 9", 9, settings.getBonusWeight());
-        assertEquals("Tuition weight should be clamped to 0", 0, settings.getTuitionWeight());
-        assertEquals("Health insurance weight should be clamped to 9", 9, settings.getHealthInsuranceWeight());
-        assertEquals("Discount weight should be clamped to 0", 0, settings.getDiscountWeight());
-        assertEquals("Adoption weight should be clamped to 9", 9, settings.getAdoptionWeight());
+        assertEquals("Salary weight should be 0", 0, settings.getSalaryWeight());
+        assertEquals("Bonus weight should be 9", 9, settings.getBonusWeight());
+        assertEquals("Tuition weight should be  0", 0, settings.getTuitionWeight());
+        assertEquals("Health insurance weight should be 9", 9, settings.getHealthInsuranceWeight());
+        assertEquals("Discount weight should be 0", 0, settings.getDiscountWeight());
+        assertEquals("Adoption weight should be  9", 9, settings.getAdoptionWeight());
     }
 
 }
