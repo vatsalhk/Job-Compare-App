@@ -18,6 +18,10 @@ public class JobRankerTest {
      * 3. Check order
      * Expected results: Jobs are sorted by descending or ascending score as intended
      */
+
+    /**
+     * Positive test: valid Job list
+     */
     @Test
     public void testRankJobByScore(){
 
@@ -71,7 +75,35 @@ public class JobRankerTest {
         assertEquals("The second job should be job2 ", job2, sortedJobs.get(1));
         assertEquals("The third job should be job1 ", job1, sortedJobs.get(2));
 
+    }
 
+
+    /**
+     * Negative test: invalid job list or list with null input.
+     * Test 1: verify that passing a null list to rankJobsByScore() throws a NullPointerException.
+     * Test 2: verify that passing a list containing a null element throws a NullPointerException.
+     *
+     */
+    @Test (expected = NullPointerException.class)
+    public void testRankJobByScore_NullList(){
+        ComparisonSettings settings = new ComparisonSettings();
+        JobRanker ranker = new JobRanker(settings);
+        // Pass null instead of a list
+        ranker.rankJobsByScore(null);
 
     }
+
+    @Test (expected = NullPointerException.class)
+    public void testRankJobByScore_ListwithNull(){
+        ComparisonSettings settings = new ComparisonSettings();
+        JobRanker ranker = new JobRanker(settings);
+
+        List<Job> jobs = new ArrayList<>();
+        jobs.add(new Job()); // a valid job
+        jobs.add(null);       // an invalid entry
+
+        ranker.rankJobsByScore(jobs);
+
+    }
+
 }
