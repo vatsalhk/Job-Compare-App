@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="@color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Enter Job Offer Details"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/black"
+            android:gravity="center"
+            android:layout_gravity="center"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Job Title -->
+        <EditText
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Job Title"
+            android:inputType="textCapWords"
+            android:layout_marginTop="8dp" />
+
+        <!-- Company Name -->
+        <EditText
+            android:id="@+id/company"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Company Name"
+            android:inputType="textCapWords"
+            android:layout_marginTop="8dp" />
+
+        <!-- Location -->
+        <EditText
+            android:id="@+id/location"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Location (City, State)"
+            android:inputType="textCapWords"
+            android:layout_marginTop="8dp" />
+
+        <!-- Cost of living -->
+        <EditText
+            android:id="@+id/cost_of_living"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Cost of Living Index (0 - 250)"
+            android:inputType="numberDecimal"
+            android:layout_marginTop="8dp" />
+
+        <!-- Salary -->
+        <EditText
+            android:id="@+id/salary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Yearly Salary ($)"
+            android:inputType="numberDecimal"
+            android:layout_marginTop="8dp" />
+
+        <!-- Bonus -->
+        <EditText
+            android:id="@+id/bonus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Yearly Bonus ($)"
+            android:inputType="numberDecimal"
+            android:layout_marginTop="8dp" />
+
+        <!-- Tuition Reimbursement -->
+        <EditText
+            android:id="@+id/tuition_reimbursement"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Tuition Reimbursement ($0 - $15000)"
+            android:inputType="numberDecimal"
+            android:layout_marginTop="8dp" />
+
+        <!-- Health Insurance -->
+        <EditText
+            android:id="@+id/health_insurance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Health Insurance ($0 - $1000 + 2% AYS)"
+            android:inputType="numberDecimal"
+            android:layout_marginTop="8dp" />
+
+        <!-- Employee Discount -->
+        <EditText
+            android:id="@+id/employee_discount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Employee Discount (Up to 18% of Salary)"
+            android:inputType="numberDecimal"
+            android:layout_marginTop="8dp" />
+
+        <!-- Child Adoption Assistance -->
+        <EditText
+            android:id="@+id/child_adoption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Child Adoption Assistance ($0 - $30000)"
+            android:inputType="numberDecimal"
+            android:layout_marginTop="8dp" />
+
+        <!-- Save & Cancel Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="16dp">
+
+            <Button
+                android:id="@+id/btn_cancel"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="Cancel"
+                android:backgroundTint="@android:color/darker_gray"
+                android:textColor="@color/black"
+                android:padding="12dp"
+                android:layout_marginEnd="8dp" />
+
+            <Button
+                android:id="@+id/btn_save"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:text="Save Job Offer"
+                android:backgroundTint="@color/black"
+                android:textColor="@color/white"
+                android:padding="12dp" />
+        </LinearLayout>
+
+
+        <!-- Additional Actions -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="16dp">
+
+            <Button
+                android:id="@+id/btn_another_offer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Enter Another Job Offer"
+                android:backgroundTint="@android:color/holo_green_dark"
+                android:textColor="@color/white"
+                android:padding="12dp"
+                android:layout_marginBottom="8dp" />
+
+            <Button
+                android:id="@+id/btn_compare"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Compare with Current Job"
+                android:backgroundTint="@android:color/holo_blue_dark"
+                android:textColor="@color/white"
+                android:padding="12dp" />
+            <!--                android:enabled="false" />-->
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
