@@ -36,6 +36,15 @@ public class SettingsDaoTest {
     }
 
 
+    /*
+    SD-1: Test insert(Settings)
+    Purpose: Ensure a new Settings object is stored
+    Steps:
+    1. Create a Settings object
+    2. Call insert(settings)
+    3. Check DB for new settings entry
+    Expected: The settings entry is inserted into the DB
+    */
     @Test
     public void testInsertSettings() {
         when(settingsDao.insertSettings(comparisonSettings)).thenReturn(1L);
@@ -48,6 +57,17 @@ public class SettingsDaoTest {
         System.out.println("Pass: testInsertSettings: Inserted settings with id "+insertedID);
     }
 
+
+    /*
+    SD-2: Test update(Settings)
+    Purpose: Verify that existing Settings record is updated
+    Steps:
+    1. Insert or fetch existing settings
+    2. Modify
+    3. Call update(settings)
+    4. Check DB for changes
+    Expected: The settings record is updated correctly in the database
+    */
     @Test
     public void testUpdateSettings() {
         when(settingsDao.updateSettings(comparisonSettings)).thenReturn(1);
@@ -58,6 +78,16 @@ public class SettingsDaoTest {
         System.out.println("Pass: testUpdateSettings: Updated settings with id "+updatedSettingsID);
     }
 
+
+    /*
+    SD-3: Test getSingleSettings()
+    Purpose: Confirm retrieval of the current settings record
+    Steps:
+    1. Ensure at least one settings record exists
+    2. Call getSingleSettings()
+    3. Compare returned object
+    Expected: The current settings object is returned
+    */
     @Test
     public void testGetSingleSettings() {
         when(settingsDao.getSingleSettings()).thenReturn(comparisonSettings);
@@ -78,6 +108,16 @@ public class SettingsDaoTest {
         System.out.println("Pass: testGetSettings: Retrieved comparison settings "+retrievedSettings.getRemarkName());
     }
 
+
+    /*
+    SD-4: Test getDefaultSettings()
+    Purpose: Verify retrieval of default settings
+    Steps:
+    1. Create settings object using no parameter constructor should return default values object
+    2. Call insert(settings)
+    3. Check DB for a default settings entry
+    Expected: Default settings object is returned
+    */
     @Test
     public void testGetDefaultSettings() {
         // Initialization through no parameter constructor
@@ -103,6 +143,16 @@ public class SettingsDaoTest {
         System.out.println("Pass: testGetDefaultSettings: Retrieved "+retrievedDefaultSettings.getRemarkName());
     }
 
+
+    /*
+    SD-5: Test getAllSettings()
+    Purpose: Check retrieval of all settings object from DB
+    Steps:
+    1. Ensure multiple settings record exists in DB
+    2. Call getAllSettings()
+    3. Compare list with actual DB content
+    Expected: All existing settings records are returned
+    */
     @Test
     public void testGetAllSettings() {
         List<ComparisonSettings> comparisonSettingsList = Collections.singletonList(comparisonSettings);
