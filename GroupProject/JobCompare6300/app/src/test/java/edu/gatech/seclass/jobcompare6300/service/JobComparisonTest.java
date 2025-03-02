@@ -1,15 +1,18 @@
 package edu.gatech.seclass.jobcompare6300.service;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.mockito.Mockito.*;
+
+
 import edu.gatech.seclass.jobcompare6300.model.Job;
 import edu.gatech.seclass.jobcompare6300.model.ComparisonSettings;
 import edu.gatech.seclass.jobcompare6300.service.JobComparison;
 import edu.gatech.seclass.jobcompare6300.service.JobComparison.JobComparisonResult;
 
+
 import org.junit.Test;
 
-
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
 
 public class JobComparisonTest {
     /**
@@ -17,46 +20,17 @@ public class JobComparisonTest {
      * **/
 
     @Test
-    public void generateComparisonPositive(){
+    public void testCompareTwoJobs(){
 
         ComparisonSettings settings = new ComparisonSettings();
         JobComparison jobComparison = new JobComparison(settings);
 
-        // Create Job1: Low score
-        Job job1 = new Job();
-        job1.setYearlySalary(30000f);
-        job1.setYearlyBonus(0);
-        job1.setTuitionReimbursement(0);
-        job1.setHealthInsurance(1000);
-        job1.setEmployeeDiscount(0);
-        job1.setChildAdoptionAssistance(0);
-        job1.setCostOfLiving(100f);
+        //create the mocked JobRanker:
+        JobRanker mockedJobRanker = mock(JobRanker.class);
 
-        // Create Job2 (medium score)
-        Job job2 = new Job();
-        job2.setYearlySalary(100000f);
-        job2.setYearlyBonus(10000f);
-        job2.setTuitionReimbursement(1000f);
-        job2.setHealthInsurance(2000f);
-        job2.setEmployeeDiscount(2000f);
-        job2.setChildAdoptionAssistance(0f);
-        job2.setCostOfLiving(100f);  // Adjusted values equal raw values
 
-        // Create Job3 (high score)
-        Job job3 = new Job();
-        job3.setYearlySalary(300000f);
-        job3.setYearlyBonus(300000f);
-        job3.setTuitionReimbursement(3000f);
-        job3.setHealthInsurance(3000f);
-        job3.setEmployeeDiscount(3000f);
-        job3.setChildAdoptionAssistance(3000f);
-        job3.setCostOfLiving(100f);
 
-        // Expected scores based on the equation: score = (AYS + AYB + TR + HI + EPSD + (CAA/5)) / 6
-        // weight =1 for all the settings
-        float expectedJob1Score = 31000f / 6f;
-        float expectedJob2Score = 115000f / 6f;
-        float expectedJob3Score = 609600f / 6f;
+
 
         // Compare Job1 and Job2:
         JobComparisonResult result12 = jobComparison.compareTwoJobs(job1, job2);
