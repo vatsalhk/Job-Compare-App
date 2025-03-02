@@ -141,22 +141,22 @@ public class CompareResultActivity extends AppCompatActivity {
     private void highlightBetterJob(double score1, double score2) {
         if (score1 > score2) {
             job1Score.setTypeface(null, Typeface.BOLD);
-            job1Score.setTextColor(getResources().getColor(R.color.black));
+            job1Score.setTextColor(getResources().getColor(R.color.black, getTheme()));
 
             job2Score.setTypeface(null, Typeface.NORMAL);
-            job2Score.setTextColor(getResources().getColor(android.R.color.darker_gray));
+            job2Score.setTextColor(getResources().getColor(android.R.color.darker_gray, getTheme()));
         } else if (score2 > score1) {
             job2Score.setTypeface(null, Typeface.BOLD);
-            job2Score.setTextColor(getResources().getColor(R.color.black));
+            job2Score.setTextColor(getResources().getColor(R.color.black, getTheme()));
 
             job1Score.setTypeface(null, Typeface.NORMAL);
-            job1Score.setTextColor(getResources().getColor(android.R.color.darker_gray));
+            job1Score.setTextColor(getResources().getColor(android.R.color.darker_gray, getTheme()));
         } else {
             job1Score.setTypeface(null, Typeface.NORMAL);
-            job1Score.setTextColor(getResources().getColor(R.color.black));
+            job1Score.setTextColor(getResources().getColor(R.color.black, getTheme()));
 
             job2Score.setTypeface(null, Typeface.NORMAL);
-            job2Score.setTextColor(getResources().getColor(R.color.black));
+            job2Score.setTextColor(getResources().getColor(R.color.black, getTheme()));
         }
     }
 }
