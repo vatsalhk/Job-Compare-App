@@ -1,5 +1,6 @@
 package edu.gatech.seclass.jobcompare6300.model;
-
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 
 import static org.junit.Assert.*;
@@ -7,164 +8,122 @@ import static org.junit.Assert.*;
 
 public class JobOfferTest {
 
-    /**
-     * JO-1: Inheritance of Job
-     * Purpose: Confirm that JobOffer inherits and uses Job methods properly.
-     * Steps:
-     *   1. Instantiate JobOffer with specific attributes.
-     *   2. Call inherited methods (e.g., getTitle(), getCompany(), getYearlySalary()).
-     * Expected Result: The inherited methods return the values provided.
-     */
-    @Test
-    public void testJobOfferInheritance() {
-        // Define values for Job fields.
-        String title = "Data Scientist";
-        String company = "Verily";
-        String city = "San Francisco";
-        String state = "CA";
-        float costOfLiving = 100.0f;
-        float yearlySalary = 180000.0f;
-        float yearlyBonus = 15000.0f;
-        float tuitionReimbursement = 5000.0f;
-        float healthInsurance = 1000.0f;
-        float employeeDiscount = 1500.0f;
-        float childAdoptionAssistance = 2000.0f;
-        boolean currentJob = false;
+    private JobOffer baseJobOffer;
 
-        // Additional JobOffer-specific fields.
-        String offerSource = "LinkedIn";
-        long validUntil =  1735689600000L; // in millis timestamp
-        String status = "Pending";
-
-        // Create a JobOffer instance
-        JobOffer jobOffer = new JobOffer(
-                title,
-                company,
-                city,
-                state,
-                costOfLiving,
-                yearlySalary,
-                yearlyBonus,
-                tuitionReimbursement,
-                healthInsurance,
-                employeeDiscount,
-                childAdoptionAssistance,
-                currentJob,
-                offerSource,
-                validUntil,
-                status
-        );
-
-        //  Validate inherited Job methods.
-        assertEquals("Title should match", title, jobOffer.getTitle());
-        assertEquals("Company should match", company, jobOffer.getCompany());
-        assertEquals("City should match", city, jobOffer.getCity());
-        assertEquals("State should match", state, jobOffer.getState());
-        assertEquals("Cost of Living should match", costOfLiving, jobOffer.getCostOfLiving(), 0.001);
-        assertEquals("Yearly Salary should match", yearlySalary, jobOffer.getYearlySalary(), 0.001);
-        assertEquals("Yearly Bonus should match",  yearlyBonus,jobOffer.getYearlyBonus(),0.001);
-        assertEquals("Yearly Bonus should match",  yearlyBonus,jobOffer.getYearlyBonus(),0.001);
-        assertEquals("Yearly Tuition Reimbursement should match",  tuitionReimbursement,jobOffer.getTuitionReimbursement(),0.001);
-        assertEquals("Yearly Health Insurance should match",  healthInsurance,jobOffer.getHealthInsurance(),0.001);
-        assertEquals("Yearly Employee Discount should match",  employeeDiscount,jobOffer.getEmployeeDiscount(),0.001);
-        assertEquals("Yearly Child Adoption Assistance should match",  childAdoptionAssistance,jobOffer.getChildAdoptionAssistance(),0.001);
-        assertEquals("Current job flag should match", currentJob, jobOffer.isCurrentJob());
-
-        // Assert: Validate JobOffer-specific methods.
-        assertEquals("Offer source should match", offerSource, jobOffer.getOfferSource());
-        assertEquals("Valid until timestamp should match", validUntil, jobOffer.getValidUntil());
-        assertEquals("Status should match", status, jobOffer.getStatus());
-    }
-
-    /**
-     * negative Test 1: Invalid value : cost of Living (set to negative value)
-     */
-
-    @Test
-    public void testJobOffer_InvalidValue() {
-        // Arrange: Create a JobOffer instance with valid values.
-        JobOffer jobOffer = new JobOffer(
+    @Before
+    public void setUP(){
+        // create a JobOffer object with valid default value
+        baseJobOffer = new JobOffer(
                 "Data Scientist",
                 "Verily",
                 "San Francisco",
                 "CA",
-                100.0f,         // initial valid cost of living
-                180000.0f,
-                15000.0f,
-                5000.0f,
-                1000.0f,
-                1500.0f,
-                2000.0f,
-                false,
-                "LinkedIn",
-                1735689600000L,
-                "Pending"
+                100.0f,         // cost of living
+                180000.0f,      // yearly salary
+                15000.0f,       // yearly bonus
+                5000.0f,        // tuition reimbursement
+                1000.0f,        // health insurance
+                1500.0f,        // employee discount
+                2000.0f,        // child adoption assistance
+                false,          // current job flag
+                "LinkedIn",     // offer source
+                1735689600000L, // validUntil timestamp
+                "Pending"       // status
         );
+    }
+
+    @After
+    public void tearDown(){
+        baseJobOffer = null; // clean up
+    }
 
 
+
+    /**
+     * JO-1A: Inheritance of Job
+     */
+    @Test
+    public void testJobOfferInheritance() {
+        //  Validate inherited Job methods.
+        assertNotNull("Baseline JobOffer should not be null", baseJobOffer);
+        assertEquals("Title should match", "Data Scientist", baseJobOffer.getTitle());
+        assertEquals("Company should match", "Verily", baseJobOffer.getCompany());
+        assertEquals("City should match", "San Francisco", baseJobOffer.getCity());
+        assertEquals("State should match", "CA", baseJobOffer.getState());
+        assertEquals("Cost of Living should match", 100.0f, baseJobOffer.getCostOfLiving(), 0.001f);
+        assertEquals("Yearly Salary should match", 180000.0f, baseJobOffer.getYearlySalary(), 0.001f);
+        assertEquals("Yearly Bonus should match", 15000.0f, baseJobOffer.getYearlyBonus(), 0.001f);
+        assertEquals("Tuition Reimbursement should match", 5000.0f, baseJobOffer.getTuitionReimbursement(), 0.001f);
+        assertEquals("Health Insurance should match", 1000.0f, baseJobOffer.getHealthInsurance(), 0.001f);
+        assertEquals("Employee Discount should match", 1500.0f, baseJobOffer.getEmployeeDiscount(), 0.001f);
+        assertEquals("Child Adoption Assistance should match", 2000.0f, baseJobOffer.getChildAdoptionAssistance(), 0.001f);
+        assertEquals("Current job flag should match", false, baseJobOffer.isCurrentJob());
+
+        // Validate JobOffer-specific fields.
+        assertEquals("Offer source should match", "LinkedIn", baseJobOffer.getOfferSource());
+        assertEquals("Valid until timestamp should match", 1735689600000L, baseJobOffer.getValidUntil());
+        assertEquals("Status should match", "Pending", baseJobOffer.getStatus());
+
+    }
+
+    /**
+     * JO-1B1
+     * negative Test 1: Invalid value  (set to negative value)
+     */
+
+    @Test
+    public void testJobOffer_InvalidValue() {
+        JobOffer jobOffer = new JobOffer(
+                baseJobOffer.getTitle(),
+                baseJobOffer.getCompany(),
+                baseJobOffer.getCity(),
+                baseJobOffer.getState(),
+                baseJobOffer.getCostOfLiving(),
+                baseJobOffer.getYearlySalary(),
+                baseJobOffer.getYearlyBonus(),
+                baseJobOffer.getTuitionReimbursement(),
+                baseJobOffer.getHealthInsurance(),
+                baseJobOffer.getEmployeeDiscount(),
+                baseJobOffer.getChildAdoptionAssistance(),
+                baseJobOffer.isCurrentJob(),
+                baseJobOffer.getOfferSource(),
+                baseJobOffer.getValidUntil(),
+                baseJobOffer.getStatus()
+        );
         jobOffer.setCostOfLiving(-50f);  //  Set an invalid (negative) cost of living.
         jobOffer.setYearlyBonus(-50f);  //  Set an invalid (negative) yearly bonus
+        jobOffer.setEmployeeDiscount(-50f);
 
 
         assertEquals("Cost of Living should be  0 when set to a negative value",
                 0f, jobOffer.getCostOfLiving(), 0.001f);
         assertEquals("Yearly Bonus should be  0 when set to a negative value",
                 0f, jobOffer.getYearlyBonus(), 0.001f);
-    }
-
-
-
-    /**
-     * negative test 2: Provide a negative employee discount value.
-     */
-    @Test
-    public void testJobOffer_NegativeEmployeeDiscount() {
-        JobOffer jobOffer = new JobOffer(
-                "Data Scientist",
-                "Verily",
-                "San Francisco",
-                "CA",
-                100.0f,
-                180000.0f,
-                15000.0f,
-                5000.0f,
-                1000.0f,
-                1500f,
-                2000.0f,
-                false,
-                "LinkedIn",
-                1735689600000L,
-                "Pending"
-        );
-
-        jobOffer.setEmployeeDiscount(-50f);
-
-
         assertEquals("Employee discount should be  0 when negative",
                 0f, jobOffer.getEmployeeDiscount(), 0.001f);
     }
 
     /**
-     * negative test 3: provide an employee discount value above the allowed maximum.
+     * JO-1B2 negative test : value above range
      */
     @Test
-    public void testJobOffer_EmployeeDiscountAboveRange() {
+    public void testJobOffer_AboveRange() {
         JobOffer jobOffer = new JobOffer(
-                "Data Scientist",
-                "Verily",
-                "San Francisco",
-                "CA",
-                100.0f,
-                180000.0f,
-                15000.0f,
-                5000.0f,
-                1000.0f,
-                1500f,
-                2000.0f,
-                false,
-                "LinkedIn",
-                1735689600000L,
-                "Pending"
+                baseJobOffer.getTitle(),
+                baseJobOffer.getCompany(),
+                baseJobOffer.getCity(),
+                baseJobOffer.getState(),
+                baseJobOffer.getCostOfLiving(),
+                baseJobOffer.getYearlySalary(),
+                baseJobOffer.getYearlyBonus(),
+                baseJobOffer.getTuitionReimbursement(),
+                baseJobOffer.getHealthInsurance(),
+                baseJobOffer.getEmployeeDiscount(),
+                baseJobOffer.getChildAdoptionAssistance(),
+                baseJobOffer.isCurrentJob(),
+                baseJobOffer.getOfferSource(),
+                baseJobOffer.getValidUntil(),
+                baseJobOffer.getStatus()
         );
 
         // Maximum allowed discount is 18% of 180,000
