@@ -1,6 +1,7 @@
 package edu.gatech.seclass.jobcompare6300.manager;
 
 import android.content.Context;
+import android.util.Log;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -39,6 +40,7 @@ public class JobManager {
     }
 
     public void updateJob(Job job) {
+//        Log.d("JobManager", "Updating job: " + job + " with id: " + job.getId());
         executor.execute(() -> jobDao.updateJob(job));
     }
 

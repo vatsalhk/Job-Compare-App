@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -118,8 +119,11 @@ public class EditCurrentJobActivity extends AppCompatActivity {
         Job job = new Job(title, company, city, state, costOfLiving, salary, bonus, tuition, healthInsurance, employeeDiscount, childAdoption, true);
 
         if (currentJob != null) {
+//            Log.d("EditCurrentJobActivity", "Updating current job: jobId " + currentJob.getId());
+            job.setId(currentJob.getId());
             jobManager.updateJob(job);
         } else {
+//            Log.d("EditCurrentJobActivity", "Inserting current job");
             jobManager.insertJob(job);
         }
 
