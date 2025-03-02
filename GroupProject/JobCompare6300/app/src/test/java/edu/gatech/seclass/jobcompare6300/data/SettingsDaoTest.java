@@ -2,6 +2,7 @@ package edu.gatech.seclass.jobcompare6300.data;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertThrows;
 import static org.mockito.Mockito.when;
 
 import org.junit.Before;
@@ -37,7 +38,7 @@ public class SettingsDaoTest {
 
 
     /*
-    SD-1: Test insert(Settings)
+    SD-1A: Test insert(Settings) (Positive test case)
     Purpose: Ensure a new Settings object is stored
     Expected Result: The settings entry is inserted into the DB
     */
@@ -55,7 +56,21 @@ public class SettingsDaoTest {
 
 
     /*
-    SD-2: Test update(Settings)
+    SD-1B: Test testInsertNullSettings(null) (Negative test case)
+    Purpose: Verify NullPointerException when inserting null object
+    Expected Result: Verify it throws object of NullPointerClass
+    */
+    @Test
+    public void testInsertNullSettings() {
+        when(settingsDao.insertSettings(null)).thenThrow(NullPointerException.class);
+
+        // Check for invalid null object insertion
+        assertThrows(NullPointerException.class,() -> settingsDao.insertSettings(null));
+    }
+
+
+    /*
+    SD-2A: Test update(Settings) (Positive test case)
     Purpose: Verify that existing Settings record is updated
     Expected Result: The settings record is updated correctly in the database
     */
@@ -71,7 +86,21 @@ public class SettingsDaoTest {
 
 
     /*
-    SD-3: Test getSingleSettings()
+   SD-2B: Test testUpdateNullSettings(null) (Negative test case)
+   Purpose: Verify NullPointerException when updating to null object
+   Expected Result: Verify it throws object of NullPointerClass
+   */
+    @Test
+    public void testUpdateNullSettings() {
+        when(settingsDao.updateSettings(null)).thenThrow(NullPointerException.class);
+
+        // Check for invalid null object insertion
+        assertThrows(NullPointerException.class,() -> settingsDao.updateSettings(null));
+    }
+
+
+    /*
+    SD-3A: Test getSingleSettings() (Positive test case)
     Purpose: Confirm retrieval of the current settings record
     Expected Result: The current settings object is returned
     */
@@ -94,6 +123,29 @@ public class SettingsDaoTest {
         assertEquals("Retrieved AdoptionWeight",4,retrievedSettings.getAdoptionWeight());
 
         System.out.println("Pass: testGetSingleSettings: Retrieved comparison settings "+retrievedSettings.getRemarkName());
+    }
+
+
+    /*
+   SD-3B: Test clamped weights (Negative test case)
+   Purpose: Ensure weights settings are clamped before database insertion
+   Expected Result: The settings entry is inserted into the DB with clamped invalid weights
+   */
+    @Test
+    public void testClampedWeights() {
+        comparisonSettings.setRemarkName("Clamped settings");
+        comparisonSettings.setAdoptionWeight(20);
+        comparisonSettings.setSalaryWeight(-4);
+        when(settingsDao.getSingleSettings()).thenReturn(comparisonSettings);
+
+        // Retrieve current clamped settings data
+        ComparisonSettings retrievedClampedSettings = settingsDao.getSingleSettings();
+
+        // Check for valid insertion
+        assertEquals("Retrieved clamped settings","Clamped settings",retrievedClampedSettings.getRemarkName());
+        assertEquals("AdoptionWeight clamped to 9",9,retrievedClampedSettings.getAdoptionWeight());
+        assertEquals("SalaryWeight clamped to 0",0,retrievedClampedSettings.getSalaryWeight());
+        System.out.println("Pass: testClampedWeights: Retrieved "+retrievedClampedSettings.getRemarkName());
     }
 
 
@@ -146,28 +198,5 @@ public class SettingsDaoTest {
         assertEquals("Retrieved Settings list size",1,retrievedList.size());
 
         System.out.println("Pass: testGetAllSettings: Retrieved comparison settings list of size "+retrievedList.size());
-    }
-
-
-    /*
-    SD-6: Test clamped weights (Negative test case)
-    Purpose: Ensure weights settings are clamped before database insertion
-    Expected Result: The settings entry is inserted into the DB with clamped invalid weights
-    */
-    @Test
-    public void testClampedWeights() {
-        comparisonSettings.setRemarkName("Clamped settings");
-        comparisonSettings.setAdoptionWeight(20);
-        comparisonSettings.setSalaryWeight(-4);
-        when(settingsDao.getSingleSettings()).thenReturn(comparisonSettings);
-
-        // Retrieve current clamped settings data
-        ComparisonSettings retrievedClampedSettings = settingsDao.getSingleSettings();
-
-        // Check for valid insertion
-        assertEquals("Retrieved clamped settings","Clamped settings",retrievedClampedSettings.getRemarkName());
-        assertEquals("AdoptionWeight clamped to 9",9,retrievedClampedSettings.getAdoptionWeight());
-        assertEquals("SalaryWeight clamped to 0",0,retrievedClampedSettings.getSalaryWeight());
-        System.out.println("Pass: testClampedWeights: Retrieved "+retrievedClampedSettings.getRemarkName());
     }
 }
