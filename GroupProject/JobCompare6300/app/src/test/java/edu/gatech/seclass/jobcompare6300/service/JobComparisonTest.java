@@ -13,7 +13,7 @@ import static org.junit.Assert.assertNotNull;
 
 public class JobComparisonTest {
     /**
-     * JC-1: generateComparisonPositive()
+     * JC-1A: generateComparisonPositive()
      * **/
 
     @Test
@@ -86,7 +86,7 @@ public class JobComparisonTest {
     }
 
     /**
-     * Negative test JC-2
+     * Negative test JC-1B
      *
      */
     @Test(expected = NullPointerException.class)

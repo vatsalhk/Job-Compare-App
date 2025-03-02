@@ -11,7 +11,7 @@ import java.util.List;
 
 public class JobRankerTest {
     /**
-     * JR-1: rankJobByScore()
+     * JR-1A: rankJobByScore()
      */
 
     @Test
@@ -71,7 +71,7 @@ public class JobRankerTest {
 
 
     /**
-     * JR-02
+     * JR-1B1
      */
     @Test (expected = NullPointerException.class)
     public void RankJobByScore_NullList(){
@@ -82,7 +82,7 @@ public class JobRankerTest {
 
     }
     /**
-     * JR-03
+     * JR-1B2
      */
     @Test (expected = NullPointerException.class)
     public void RankJobByScore_ListwithNull(){
