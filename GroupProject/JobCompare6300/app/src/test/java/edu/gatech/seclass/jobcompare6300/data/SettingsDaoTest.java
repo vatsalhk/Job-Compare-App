@@ -66,6 +66,7 @@ public class SettingsDaoTest {
 
         // Check for invalid null object insertion
         assertThrows(NullPointerException.class,() -> settingsDao.insertSettings(null));
+        System.out.println("Pass: testInsertNullSettings: Throws NullPointerException");
     }
 
 
@@ -96,6 +97,7 @@ public class SettingsDaoTest {
 
         // Check for invalid null object insertion
         assertThrows(NullPointerException.class,() -> settingsDao.updateSettings(null));
+        System.out.println("Pass: testUpdateNullSettings: Throws NullPointerException");
     }
 
 
