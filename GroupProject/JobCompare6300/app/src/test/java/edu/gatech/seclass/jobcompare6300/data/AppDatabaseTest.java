@@ -27,10 +27,7 @@ public class AppDatabaseTest {
     ** TO BE DONE **
     ADB-1: Test getInstance(context)
     Purpose: Verify singleton instance retrieval of the database
-    Steps:
-    1. Call getInstance(context) multiple times
-    2. Compare the returned references
-    Expected: The same instance is returned each time
+    Expected Result: The same instance is returned each time
 
     @Before
     public void before() {
@@ -51,47 +48,8 @@ public class AppDatabaseTest {
     /*
     ADB-2: Test jobDao()
     Purpose: Confirm that jobDao() is accessible and returns the correct DAO instance
-    Steps:
-    1. Use AppDatabase mock instance
-    2. Retrieve jobDao()
-    3. Validate returned object
-    Expected: A valid JobDao object is returned
-
-    Logs:
-    Executing tasks: [:app:testDebugUnitTest, --tests, edu.gatech.seclass.jobcompare6300.data.AppDatabaseTest.testJobDao] in project D:\CS6300\6300Spring25Team080\GroupProject\JobCompare6300
-
-    > Task :app:preBuild UP-TO-DATE
-    > Task :app:preDebugBuild UP-TO-DATE
-    > Task :app:javaPreCompileDebug UP-TO-DATE
-    > Task :app:checkDebugAarMetadata UP-TO-DATE
-    > Task :app:generateDebugResValues UP-TO-DATE
-    > Task :app:mapDebugSourceSetPaths UP-TO-DATE
-    > Task :app:generateDebugResources UP-TO-DATE
-    > Task :app:mergeDebugResources UP-TO-DATE
-    > Task :app:packageDebugResources UP-TO-DATE
-    > Task :app:parseDebugLocalResources UP-TO-DATE
-    > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
-    > Task :app:extractDeepLinksDebug UP-TO-DATE
-    > Task :app:processDebugMainManifest UP-TO-DATE
-    > Task :app:processDebugManifest UP-TO-DATE
-    > Task :app:processDebugManifestForPackage UP-TO-DATE
-    > Task :app:processDebugResources UP-TO-DATE
-    > Task :app:compileDebugJavaWithJavac UP-TO-DATE
-    > Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
-    > Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
-    > Task :app:preDebugUnitTestBuild UP-TO-DATE
-    > Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
-    > Task :app:compileDebugUnitTestJavaWithJavac UP-TO-DATE
-    > Task :app:processDebugJavaRes UP-TO-DATE
-    > Task :app:processDebugUnitTestJavaRes NO-SOURCE
-    > Task :app:testDebugUnitTest
-    Pass: testJobDao: JobDao instance retrieved
-    BUILD SUCCESSFUL in 2s
-    21 actionable tasks: 1 executed, 20 up-to-date
-
-    Build Analyzer results available
-    1:41:50 PM: Execution finished ':app:testDebugUnitTest --tests "edu.gatech.seclass.jobcompare6300.data.AppDatabaseTest.testJobDao"'.
-     */
+    Expected Result: A valid JobDao object is returned
+    */
 
     @Test
     public void testJobDao() {
@@ -108,47 +66,8 @@ public class AppDatabaseTest {
     /*
     ADB-3: Test settingsDao()
     Purpose: Confirm that settingsDao is accessible and returns the correct DAO instance
-    Steps:
-    1. Use AppDatabase mock instance
-    2. Retrieve settingsDao()
-    3. Validate object
-    Expected: A valid SettingsDao object is returned
-
-    Logs:
-    Executing tasks: [:app:testDebugUnitTest, --tests, edu.gatech.seclass.jobcompare6300.data.AppDatabaseTest.testSettingsDao] in project D:\CS6300\6300Spring25Team080\GroupProject\JobCompare6300
-
-    > Task :app:preBuild UP-TO-DATE
-    > Task :app:preDebugBuild UP-TO-DATE
-    > Task :app:javaPreCompileDebug UP-TO-DATE
-    > Task :app:checkDebugAarMetadata UP-TO-DATE
-    > Task :app:generateDebugResValues UP-TO-DATE
-    > Task :app:mapDebugSourceSetPaths UP-TO-DATE
-    > Task :app:generateDebugResources UP-TO-DATE
-    > Task :app:mergeDebugResources UP-TO-DATE
-    > Task :app:packageDebugResources UP-TO-DATE
-    > Task :app:parseDebugLocalResources UP-TO-DATE
-    > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
-    > Task :app:extractDeepLinksDebug UP-TO-DATE
-    > Task :app:processDebugMainManifest UP-TO-DATE
-    > Task :app:processDebugManifest UP-TO-DATE
-    > Task :app:processDebugManifestForPackage UP-TO-DATE
-    > Task :app:processDebugResources UP-TO-DATE
-    > Task :app:compileDebugJavaWithJavac UP-TO-DATE
-    > Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
-    > Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
-    > Task :app:preDebugUnitTestBuild UP-TO-DATE
-    > Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
-    > Task :app:compileDebugUnitTestJavaWithJavac
-    > Task :app:processDebugJavaRes UP-TO-DATE
-    > Task :app:processDebugUnitTestJavaRes NO-SOURCE
-    > Task :app:testDebugUnitTest
-    Pass: testSettingsDao: SettingsDao instance retrieved
-    BUILD SUCCESSFUL in 2s
-    21 actionable tasks: 2 executed, 19 up-to-date
-
-    Build Analyzer results available
-    1:42:24 PM: Execution finished ':app:testDebugUnitTest --tests "edu.gatech.seclass.jobcompare6300.data.AppDatabaseTest.testSettingsDao"'.
-     */
+    Expected Result: A valid SettingsDao object is returned
+    */
 
     @Test
     public void testSettingsDao() {
