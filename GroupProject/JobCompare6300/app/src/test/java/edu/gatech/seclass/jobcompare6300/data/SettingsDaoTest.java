@@ -44,6 +44,41 @@ public class SettingsDaoTest {
     2. Call insert(settings)
     3. Check DB for new settings entry
     Expected: The settings entry is inserted into the DB
+
+    Logs:
+    Executing tasks: [:app:testDebugUnitTest, --tests, edu.gatech.seclass.jobcompare6300.data.SettingsDaoTest.testInsertSettings] in project D:\CS6300\6300Spring25Team080\GroupProject\JobCompare6300
+
+    > Task :app:preBuild UP-TO-DATE
+    > Task :app:preDebugBuild UP-TO-DATE
+    > Task :app:javaPreCompileDebug UP-TO-DATE
+    > Task :app:checkDebugAarMetadata UP-TO-DATE
+    > Task :app:generateDebugResValues UP-TO-DATE
+    > Task :app:mapDebugSourceSetPaths UP-TO-DATE
+    > Task :app:generateDebugResources UP-TO-DATE
+    > Task :app:mergeDebugResources UP-TO-DATE
+    > Task :app:packageDebugResources UP-TO-DATE
+    > Task :app:parseDebugLocalResources UP-TO-DATE
+    > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+    > Task :app:extractDeepLinksDebug UP-TO-DATE
+    > Task :app:processDebugMainManifest UP-TO-DATE
+    > Task :app:processDebugManifest UP-TO-DATE
+    > Task :app:processDebugManifestForPackage UP-TO-DATE
+    > Task :app:processDebugResources UP-TO-DATE
+    > Task :app:compileDebugJavaWithJavac UP-TO-DATE
+    > Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+    > Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+    > Task :app:preDebugUnitTestBuild UP-TO-DATE
+    > Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+    > Task :app:compileDebugUnitTestJavaWithJavac UP-TO-DATE
+    > Task :app:processDebugJavaRes UP-TO-DATE
+    > Task :app:processDebugUnitTestJavaRes NO-SOURCE
+    > Task :app:testDebugUnitTest
+    Pass: testInsertSettings: Inserted settings with id 1
+    BUILD SUCCESSFUL in 2s
+    21 actionable tasks: 1 executed, 20 up-to-date
+
+    Build Analyzer results available
+    12:33:43 PM: Execution finished ':app:testDebugUnitTest --tests "edu.gatech.seclass.jobcompare6300.data.SettingsDaoTest.testInsertSettings"'.
     */
     @Test
     public void testInsertSettings() {
@@ -53,7 +88,7 @@ public class SettingsDaoTest {
         long insertedID = settingsDao.insertSettings(comparisonSettings);
 
         // Check for valid insertion
-        assertEquals("Pass: testInsertSettings: Inserted settings with id 1",1L,insertedID);
+        assertEquals("Inserted settings with id 1",1L,insertedID);
         System.out.println("Pass: testInsertSettings: Inserted settings with id "+insertedID);
     }
 
@@ -67,6 +102,41 @@ public class SettingsDaoTest {
     3. Call update(settings)
     4. Check DB for changes
     Expected: The settings record is updated correctly in the database
+
+    Logs:
+    Executing tasks: [:app:testDebugUnitTest, --tests, edu.gatech.seclass.jobcompare6300.data.SettingsDaoTest.testUpdateSettings] in project D:\CS6300\6300Spring25Team080\GroupProject\JobCompare6300
+
+    > Task :app:preBuild UP-TO-DATE
+    > Task :app:preDebugBuild UP-TO-DATE
+    > Task :app:javaPreCompileDebug UP-TO-DATE
+    > Task :app:checkDebugAarMetadata UP-TO-DATE
+    > Task :app:generateDebugResValues UP-TO-DATE
+    > Task :app:mapDebugSourceSetPaths UP-TO-DATE
+    > Task :app:generateDebugResources UP-TO-DATE
+    > Task :app:mergeDebugResources UP-TO-DATE
+    > Task :app:packageDebugResources UP-TO-DATE
+    > Task :app:parseDebugLocalResources UP-TO-DATE
+    > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+    > Task :app:extractDeepLinksDebug UP-TO-DATE
+    > Task :app:processDebugMainManifest UP-TO-DATE
+    > Task :app:processDebugManifest UP-TO-DATE
+    > Task :app:processDebugManifestForPackage UP-TO-DATE
+    > Task :app:processDebugResources UP-TO-DATE
+    > Task :app:compileDebugJavaWithJavac UP-TO-DATE
+    > Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+    > Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+    > Task :app:preDebugUnitTestBuild UP-TO-DATE
+    > Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+    > Task :app:compileDebugUnitTestJavaWithJavac
+    > Task :app:processDebugJavaRes UP-TO-DATE
+    > Task :app:processDebugUnitTestJavaRes NO-SOURCE
+    > Task :app:testDebugUnitTest
+    Pass: testUpdateSettings: Updated settings with id 1
+    BUILD SUCCESSFUL in 2s
+    21 actionable tasks: 2 executed, 19 up-to-date
+
+    Build Analyzer results available
+    1:12:46 PM: Execution finished ':app:testDebugUnitTest --tests "edu.gatech.seclass.jobcompare6300.data.SettingsDaoTest.testUpdateSettings"'.
     */
     @Test
     public void testUpdateSettings() {
@@ -74,7 +144,7 @@ public class SettingsDaoTest {
 
         int updatedSettingsID = settingsDao.updateSettings(comparisonSettings);
 
-        assertEquals("Pass: testUpdateSettings: Updated settings with id 1",1,updatedSettingsID);
+        assertEquals("Updated settings with id 1",1,updatedSettingsID);
         System.out.println("Pass: testUpdateSettings: Updated settings with id "+updatedSettingsID);
     }
 
@@ -87,11 +157,47 @@ public class SettingsDaoTest {
     2. Call getSingleSettings()
     3. Compare returned object
     Expected: The current settings object is returned
+
+    Logs:
+    Executing tasks: [:app:testDebugUnitTest, --tests, edu.gatech.seclass.jobcompare6300.data.SettingsDaoTest.testGetSingleSettings] in project D:\CS6300\6300Spring25Team080\GroupProject\JobCompare6300
+
+    > Task :app:preBuild UP-TO-DATE
+    > Task :app:preDebugBuild UP-TO-DATE
+    > Task :app:javaPreCompileDebug UP-TO-DATE
+    > Task :app:checkDebugAarMetadata UP-TO-DATE
+    > Task :app:generateDebugResValues UP-TO-DATE
+    > Task :app:mapDebugSourceSetPaths UP-TO-DATE
+    > Task :app:generateDebugResources UP-TO-DATE
+    > Task :app:mergeDebugResources UP-TO-DATE
+    > Task :app:packageDebugResources UP-TO-DATE
+    > Task :app:parseDebugLocalResources UP-TO-DATE
+    > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+    > Task :app:extractDeepLinksDebug UP-TO-DATE
+    > Task :app:processDebugMainManifest UP-TO-DATE
+    > Task :app:processDebugManifest UP-TO-DATE
+    > Task :app:processDebugManifestForPackage UP-TO-DATE
+    > Task :app:processDebugResources UP-TO-DATE
+    > Task :app:compileDebugJavaWithJavac UP-TO-DATE
+    > Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+    > Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+    > Task :app:preDebugUnitTestBuild UP-TO-DATE
+    > Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+    > Task :app:compileDebugUnitTestJavaWithJavac
+    > Task :app:processDebugJavaRes UP-TO-DATE
+    > Task :app:processDebugUnitTestJavaRes NO-SOURCE
+    > Task :app:testDebugUnitTest
+    Pass: testGetSingleSettings: Retrieved comparison settings Test Settings
+    BUILD SUCCESSFUL in 2s
+    21 actionable tasks: 2 executed, 19 up-to-date
+
+    Build Analyzer results available
+    1:13:32 PM: Execution finished ':app:testDebugUnitTest --tests "edu.gatech.seclass.jobcompare6300.data.SettingsDaoTest.testGetSingleSettings"'.
     */
     @Test
     public void testGetSingleSettings() {
         when(settingsDao.getSingleSettings()).thenReturn(comparisonSettings);
 
+        // Retrieve current settings data
         ComparisonSettings retrievedSettings = settingsDao.getSingleSettings();
 
         // Verification of retrieved data
@@ -105,7 +211,7 @@ public class SettingsDaoTest {
         assertEquals("Retrieved Discount Weight",5,retrievedSettings.getDiscountWeight());
         assertEquals("Retrieved AdoptionWeight",4,retrievedSettings.getAdoptionWeight());
 
-        System.out.println("Pass: testGetSettings: Retrieved comparison settings "+retrievedSettings.getRemarkName());
+        System.out.println("Pass: testGetSingleSettings: Retrieved comparison settings "+retrievedSettings.getRemarkName());
     }
 
 
@@ -117,6 +223,41 @@ public class SettingsDaoTest {
     2. Call insert(settings)
     3. Check DB for a default settings entry
     Expected: Default settings object is returned
+
+    Logs:
+    Executing tasks: [:app:testDebugUnitTest, --tests, edu.gatech.seclass.jobcompare6300.data.SettingsDaoTest.testGetDefaultSettings] in project D:\CS6300\6300Spring25Team080\GroupProject\JobCompare6300
+
+    > Task :app:preBuild UP-TO-DATE
+    > Task :app:preDebugBuild UP-TO-DATE
+    > Task :app:javaPreCompileDebug UP-TO-DATE
+    > Task :app:checkDebugAarMetadata UP-TO-DATE
+    > Task :app:generateDebugResValues UP-TO-DATE
+    > Task :app:mapDebugSourceSetPaths UP-TO-DATE
+    > Task :app:generateDebugResources UP-TO-DATE
+    > Task :app:mergeDebugResources UP-TO-DATE
+    > Task :app:packageDebugResources UP-TO-DATE
+    > Task :app:parseDebugLocalResources UP-TO-DATE
+    > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+    > Task :app:extractDeepLinksDebug UP-TO-DATE
+    > Task :app:processDebugMainManifest UP-TO-DATE
+    > Task :app:processDebugManifest UP-TO-DATE
+    > Task :app:processDebugManifestForPackage UP-TO-DATE
+    > Task :app:processDebugResources UP-TO-DATE
+    > Task :app:compileDebugJavaWithJavac UP-TO-DATE
+    > Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+    > Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+    > Task :app:preDebugUnitTestBuild UP-TO-DATE
+    > Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+    > Task :app:compileDebugUnitTestJavaWithJavac
+    > Task :app:processDebugJavaRes UP-TO-DATE
+    > Task :app:processDebugUnitTestJavaRes NO-SOURCE
+    > Task :app:testDebugUnitTest
+    Pass: testGetDefaultSettings: Retrieved Default Settings
+    BUILD SUCCESSFUL in 2s
+    21 actionable tasks: 2 executed, 19 up-to-date
+
+    Build Analyzer results available
+    1:13:59 PM: Execution finished ':app:testDebugUnitTest --tests "edu.gatech.seclass.jobcompare6300.data.SettingsDaoTest.testGetDefaultSettings"'.
     */
     @Test
     public void testGetDefaultSettings() {
@@ -152,6 +293,41 @@ public class SettingsDaoTest {
     2. Call getAllSettings()
     3. Compare list with actual DB content
     Expected: All existing settings records are returned
+
+    Logs:
+    Executing tasks: [:app:testDebugUnitTest, --tests, edu.gatech.seclass.jobcompare6300.data.SettingsDaoTest.testGetAllSettings] in project D:\CS6300\6300Spring25Team080\GroupProject\JobCompare6300
+
+    > Task :app:preBuild UP-TO-DATE
+    > Task :app:preDebugBuild UP-TO-DATE
+    > Task :app:javaPreCompileDebug UP-TO-DATE
+    > Task :app:checkDebugAarMetadata UP-TO-DATE
+    > Task :app:generateDebugResValues UP-TO-DATE
+    > Task :app:mapDebugSourceSetPaths UP-TO-DATE
+    > Task :app:generateDebugResources UP-TO-DATE
+    > Task :app:mergeDebugResources UP-TO-DATE
+    > Task :app:packageDebugResources UP-TO-DATE
+    > Task :app:parseDebugLocalResources UP-TO-DATE
+    > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+    > Task :app:extractDeepLinksDebug UP-TO-DATE
+    > Task :app:processDebugMainManifest UP-TO-DATE
+    > Task :app:processDebugManifest UP-TO-DATE
+    > Task :app:processDebugManifestForPackage UP-TO-DATE
+    > Task :app:processDebugResources UP-TO-DATE
+    > Task :app:compileDebugJavaWithJavac UP-TO-DATE
+    > Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+    > Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+    > Task :app:preDebugUnitTestBuild UP-TO-DATE
+    > Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+    > Task :app:compileDebugUnitTestJavaWithJavac
+    > Task :app:processDebugJavaRes UP-TO-DATE
+    > Task :app:processDebugUnitTestJavaRes NO-SOURCE
+    > Task :app:testDebugUnitTest
+    Pass: testGetAllSettings: Retrieved comparison settings list of size 1
+    BUILD SUCCESSFUL in 2s
+    21 actionable tasks: 2 executed, 19 up-to-date
+
+    Build Analyzer results available
+    1:15:21 PM: Execution finished ':app:testDebugUnitTest --tests "edu.gatech.seclass.jobcompare6300.data.SettingsDaoTest.testGetAllSettings"'.
     */
     @Test
     public void testGetAllSettings() {
@@ -166,5 +342,68 @@ public class SettingsDaoTest {
         assertEquals("Retrieved Settings list size",1,retrievedList.size());
 
         System.out.println("Pass: testGetAllSettings: Retrieved comparison settings list of size "+retrievedList.size());
+    }
+
+
+    /*
+    SD-6: Test clamped weights (Negative test case)
+    Purpose: Ensure weights settings are clamped before database insertion
+    Steps:
+    1. Create a Settings object
+    2. Set couple of invalid weight values
+    2. Call insert(settings)
+    3. Check DB for new settings entry
+    Expected: The settings entry is inserted into the DB with clamped invalid weights
+
+    Logs:
+    Executing tasks: [:app:testDebugUnitTest, --tests, edu.gatech.seclass.jobcompare6300.data.SettingsDaoTest.testClampedWeights] in project D:\CS6300\6300Spring25Team080\GroupProject\JobCompare6300
+
+    > Task :app:preBuild UP-TO-DATE
+    > Task :app:preDebugBuild UP-TO-DATE
+    > Task :app:javaPreCompileDebug UP-TO-DATE
+    > Task :app:checkDebugAarMetadata UP-TO-DATE
+    > Task :app:generateDebugResValues UP-TO-DATE
+    > Task :app:mapDebugSourceSetPaths UP-TO-DATE
+    > Task :app:generateDebugResources UP-TO-DATE
+    > Task :app:mergeDebugResources UP-TO-DATE
+    > Task :app:packageDebugResources UP-TO-DATE
+    > Task :app:parseDebugLocalResources UP-TO-DATE
+    > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+    > Task :app:extractDeepLinksDebug UP-TO-DATE
+    > Task :app:processDebugMainManifest UP-TO-DATE
+    > Task :app:processDebugManifest UP-TO-DATE
+    > Task :app:processDebugManifestForPackage UP-TO-DATE
+    > Task :app:processDebugResources UP-TO-DATE
+    > Task :app:compileDebugJavaWithJavac UP-TO-DATE
+    > Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+    > Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+    > Task :app:preDebugUnitTestBuild UP-TO-DATE
+    > Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+    > Task :app:compileDebugUnitTestJavaWithJavac
+    > Task :app:processDebugJavaRes UP-TO-DATE
+    > Task :app:processDebugUnitTestJavaRes NO-SOURCE
+    > Task :app:testDebugUnitTest
+    Pass: testClampedWeights: Retrieved Clamped settings
+    BUILD SUCCESSFUL in 2s
+    21 actionable tasks: 2 executed, 19 up-to-date
+
+    Build Analyzer results available
+    1:35:55 PM: Execution finished ':app:testDebugUnitTest --tests "edu.gatech.seclass.jobcompare6300.data.SettingsDaoTest.testClampedWeights"'.
+    */
+    @Test
+    public void testClampedWeights() {
+        comparisonSettings.setRemarkName("Clamped settings");
+        comparisonSettings.setAdoptionWeight(20);
+        comparisonSettings.setSalaryWeight(-4);
+        when(settingsDao.getSingleSettings()).thenReturn(comparisonSettings);
+
+        // Retrieve current clamped settings data
+        ComparisonSettings retrievedClampedSettings = settingsDao.getSingleSettings();
+
+        // Check for valid insertion
+        assertEquals("Retrieved clamped settings","Clamped settings",retrievedClampedSettings.getRemarkName());
+        assertEquals("AdoptionWeight clamped to 9",9,retrievedClampedSettings.getAdoptionWeight());
+        assertEquals("SalaryWeight clamped to 0",0,retrievedClampedSettings.getSalaryWeight());
+        System.out.println("Pass: testClampedWeights: Retrieved "+retrievedClampedSettings.getRemarkName());
     }
 }
