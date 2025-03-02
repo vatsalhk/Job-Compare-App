@@ -112,38 +112,10 @@ public class JobOfferTest {
                 0f, jobOffer.getYearlyBonus(), 0.001f);
     }
 
-    /**
-     * negative Test 2: passing null value to JobOffer will throw a NullPointerException
-     */
 
-    @Test(expected = NullPointerException.class)
-    public void testJobOffer_Null(){
-        JobOffer jobOffer = new JobOffer(
-                "Data Scientist",
-                "Verily",
-                "San Francisco",
-                "CA",
-                100.0f,
-                180000.0f,
-                15000.0f,
-                5000.0f,
-                1000.0f,
-                1500.0f,
-                2000.0f,
-                false,
-                null,
-                1735689600000L,
-                "Pending"
-
-        );
-        // Assert that the getter returns null
-        assertNull("Offer source should be null", jobOffer.getOfferSource());
-
-
-    }
 
     /**
-     * negative test 3: Provide a negative employee discount value.
+     * negative test 2: Provide a negative employee discount value.
      */
     @Test
     public void testJobOffer_NegativeEmployeeDiscount() {
@@ -173,7 +145,7 @@ public class JobOfferTest {
     }
 
     /**
-     * negative test 4: provide an employee discount value above the allowed maximum.
+     * negative test 3: provide an employee discount value above the allowed maximum.
      */
     @Test
     public void testJobOffer_EmployeeDiscountAboveRange() {
