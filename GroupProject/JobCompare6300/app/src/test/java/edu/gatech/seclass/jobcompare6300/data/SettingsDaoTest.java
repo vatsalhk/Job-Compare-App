@@ -83,7 +83,7 @@ public class SettingsDaoTest {
         ComparisonSettings retrievedSettings = settingsDao.getSingleSettings();
 
         // Verification of retrieved data
-        assertNotNull(comparisonSettings);
+        assertNotNull(retrievedSettings);
         assertEquals("Retrieved Settings ID",0,retrievedSettings.getId());
         assertEquals("Retrieved Settings","Test Settings",retrievedSettings.getRemarkName());
         assertEquals("Retrieved Salary Weight",3,retrievedSettings.getSalaryWeight());
