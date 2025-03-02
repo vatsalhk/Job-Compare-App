@@ -17,10 +17,6 @@ ComparisonSettingTest {
     /**
      * CS-1 Instantiation.
      * Verify that creating a ComparisonSettings object defaults weights properly
-     * Steps:
-     * 1. Instantiate ComparisonSettings without parameters
-     * 2. Check default attribute values (salaryWeight=1, bonusWeight=1, etc.)
-     * Expect: Default values are set as document
      */
 
     @Test
@@ -38,14 +34,7 @@ ComparisonSettingTest {
     }
 
     /**
-     * CS-2: Attribute Update
-     * Confirm that attributes can be updated correctly and that the clamping logic works.
-     * Steps:
-     * 1. Instantiate ComparisonSettings
-     * 2. Set weight attributes to new values
-     * 3. Validate updated attributes
-     * Steps:
-     * Updated values reflect correctly in the instance
+     * CS-2A: Attribute Update
      */
     @Test
     public void testAttributeUpdate(){
@@ -73,6 +62,7 @@ ComparisonSettingTest {
     }
 
     /**
+     * CS-2B
      * negative test: parameter clamping
      * verify that out of bound values will be clamped to the correct range.
      */
