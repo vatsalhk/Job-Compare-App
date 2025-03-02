@@ -13,19 +13,11 @@ import static org.junit.Assert.assertNotNull;
 
 public class JobComparisonTest {
     /**
-     * JC-1: generateComparison()
-     * Validate the generated comparison details between two or more jobs.
-     * With default weights of 1 for all factors, the score is computed as:
-     *  score = (AYS + AYB + TR + HI + EPSD + (CAA/5)) / 6
-     *
+     * JC-1: generateComparisonPositive()
      * **/
 
-    /**
-     * Positive test: compare two valid jobs, then verify the generated comparison results with expected scores.
-     */
-
     @Test
-    public void testGenerateComparisonPositive(){
+    public void generateComparisonPositive(){
 
         ComparisonSettings settings = new ComparisonSettings();
         JobComparison jobComparison = new JobComparison(settings);
@@ -94,11 +86,11 @@ public class JobComparisonTest {
     }
 
     /**
-     * Negative test: When one of the jobs is null, the comparison should result in a NullPointerException.
+     * Negative test JC-2
      *
      */
     @Test(expected = NullPointerException.class)
-    public void testGenerateComparisonNegative(){
+    public void generateComparisonNegative(){
         ComparisonSettings settings = new ComparisonSettings();
         JobComparison jobComparison = new JobComparison(settings);
 
