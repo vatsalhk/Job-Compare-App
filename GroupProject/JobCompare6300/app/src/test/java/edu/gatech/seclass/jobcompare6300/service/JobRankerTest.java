@@ -12,18 +12,10 @@ import java.util.List;
 public class JobRankerTest {
     /**
      * JR-1: rankJobByScore()
-     * Verify the ranking of jobs by computed score
-     * 1. Create a list of jobs with various attributes
-     * 2. Call method
-     * 3. Check order
-     * Expected results: Jobs are sorted by descending or ascending score as intended
      */
 
-    /**
-     * Positive test: valid Job list
-     */
     @Test
-    public void testRankJobByScore(){
+    public void RankJobByScore(){
 
         ComparisonSettings settings = new ComparisonSettings(); // use default value 1 for simplicity
         JobRanker ranker = new JobRanker(settings);
@@ -79,22 +71,21 @@ public class JobRankerTest {
 
 
     /**
-     * Negative test: invalid job list or list with null input.
-     * Test 1: verify that passing a null list to rankJobsByScore() throws a NullPointerException.
-     * Test 2: verify that passing a list containing a null element throws a NullPointerException.
-     *
+     * JR-02
      */
     @Test (expected = NullPointerException.class)
-    public void testRankJobByScore_NullList(){
+    public void RankJobByScore_NullList(){
         ComparisonSettings settings = new ComparisonSettings();
         JobRanker ranker = new JobRanker(settings);
         // Pass null instead of a list
         ranker.rankJobsByScore(null);
 
     }
-
+    /**
+     * JR-03
+     */
     @Test (expected = NullPointerException.class)
-    public void testRankJobByScore_ListwithNull(){
+    public void RankJobByScore_ListwithNull(){
         ComparisonSettings settings = new ComparisonSettings();
         JobRanker ranker = new JobRanker(settings);
 
