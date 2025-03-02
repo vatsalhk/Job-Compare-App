@@ -114,6 +114,40 @@ public class JobTest {
         assertEquals("Tuition Reimbursement should be clamped to 15000", 15000f, job.getTuitionReimbursement(), 0.001f);
     }
 
+    @Test
+    public void testSetEmployeeDiscountNegative() {
+        Job job = new Job();
+        job.setYearlySalary(100000f);
+        job.setEmployeeDiscount(-500f);
+        // Negative discount should be clamped to 0.
+        assertEquals("Employee Discount should be clamped to 0", 0f, job.getEmployeeDiscount(), 0.001f);
+    }
+
+    @Test
+    public void testSetEmployeeDiscountAboveMax() {
+        Job job = new Job();
+        job.setYearlySalary(100000f);
+        // Trying to set discount to 50000, but maximum allowed is  18000.
+        job.setEmployeeDiscount(50000f);
+        assertEquals("Employee Discount should be clamped to 18000", 18000f, job.getEmployeeDiscount(), 0.001f);
+    }
+
+    @Test
+    public void testSetChildAdoptionAssistanceNegative() {
+        Job job = new Job();
+        job.setChildAdoptionAssistance(-1000f);
+        // Negative child adoption assistance should be clamped to 0.
+        assertEquals("Child Adoption Assistance should be clamped to 0", 0f, job.getChildAdoptionAssistance(), 0.001f);
+    }
+
+    @Test
+    public void testSetChildAdoptionAssistanceAboveMax() {
+        Job job = new Job();
+        job.setChildAdoptionAssistance(50000f);
+        // Maximum allowed is 30,000.
+        assertEquals("Child Adoption Assistance should be clamped to 30000", 30000f, job.getChildAdoptionAssistance(), 0.001f);
+    }
+
 
 
 
