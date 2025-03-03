@@ -18,7 +18,10 @@ public class JobTest {
         job.setCostOfLiving(150f);
 
         float expectAYS = (150000f/150f) * 100f;
-        assertEquals("Adjusted Yearly salary should match", expectAYS, job.getAdjustedYearlySalary(), 0.001f);
+        float actualAYS = job.getAdjustedYearlySalary();
+
+        assertEquals("Adjusted Yearly salary should match", expectAYS, actualAYS, 0.001f);
+        System.out.println("Test Pass: J1 testGETAYS: Expected AYS: " + expectAYS + ", Actual AYS: " + actualAYS);
 
     }
 
@@ -33,7 +36,9 @@ public class JobTest {
         job.setCostOfLiving(15f);
 
         float expectAYB = (15000f/15f) * 100f;
-        assertEquals("Adjusted Yearly Bonus should match", expectAYB, job.getAdjustedYearlyBonus(), 0.001f);
+        float actualAYB = job.getAdjustedYearlyBonus();
+        assertEquals("Adjusted Yearly Bonus should match", expectAYB, actualAYB, 0.001f);
+        System.out.println("Test Pass: J2 testGetAYB: Expected AYB: " + expectAYB + ", Actual AYB: " + actualAYB);
 
     }
 
@@ -63,6 +68,8 @@ public class JobTest {
         float valueIn = 2000f;
         float calculateIn = job.calculateHealthInsurance(valueIn);
         assertEquals("Health Insurance within the range, return valueIn", valueIn, calculateIn, 0.001f);
+
+        System.out.println("Test Pass: J3 testCalculateHealthInsurance");
 
 
     }
@@ -112,6 +119,8 @@ public class JobTest {
         // Test child adoption assistance above maximum.
         job.setChildAdoptionAssistance(50000f);
         assertEquals("Child Adoption Assistance should be clamped to 30000", 30000f, job.getChildAdoptionAssistance(), 0.001f);
+
+        System.out.println("Test Pass: J4 testvaluerangeForJob");
     }
 
 
