@@ -30,7 +30,7 @@
 - **Software**:
   - Android Studio (IDE)
   - SQLite (local database, using Room Persistence Library for simplified data management)
-  - XML or Jetpack Compose (UI Design)
+  - XML(UI Design)
   - JUnit for unit testing
   - Espresso for UI testing
   - **Gradle (Build and Dependency Management)**
@@ -80,27 +80,70 @@ Since this is a **single-user mobile application**, all components are deployed 
 
 The system consists of multiple classes representing different functionalities.
 
-#### **Main Classes & Responsibilities**
+#### Main Classes & Responsibilities
 
-| **Class**            | **Responsibility**                                                            |
-| -------------------- | ----------------------------------------------------------------------------- |
-| `JobComparisonApp`   | Entry point of the app, initializes components.                               |
-| `MainMenuActivity`   | Displays the main menu for user interactions.                                 |
-| `JobManager`         | Handles job CRUD operations.                                                  |
-| `ComparisonManager`  | Implements job ranking and weighted scoring.                                  |
-| `SettingsManager`    | Manages user preferences for job comparisons.                                 |
-| `Job`                | Represents a job with attributes (salary, bonus, benefits, etc.).             |
-| `JobOffer`           | Extends `Job`, adding offer-specific details.                                 |
-| `ComparisonSettings` | Stores user-defined weights for different job factors.                        |
-| `JobRanker`          | Implements ranking logic based on weighted scores.                            |
-| `JobComparison`      | Handles the comparison of two jobs and generates results.                     |
-| `AppDatabase`        | Abstract class representing the Room Database instance.                       |
-| `JobDao`             | Defines SQL queries and interactions for the `Job` and `JobOffer` using Room. |
-| `SettingsDao`        | Defines SQL queries and interactions for `ComparisonSettings` using Room.     |
+| **Class**                | **Responsibility**                                                                                                            |
+|--------------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| `JobCompareApp`          | Custom `Application` subclass, serving as the entry point for the app. Typically used for global initialization (e.g., database, managers). |
+
+---
+
+#### UI Inferface Layer
+
+| **Class**                | **Responsibility**                                                                                                            |
+|--------------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| `MainActivity`           | Main screen of the application, displaying the primary menu or navigation options for editing, comparing, or adjusting settings.            |
+| `AdjustSettingsActivity` | Allows users to modify and save `ComparisonSettings` (e.g., weights for salary, bonus, and other job factors).                              |
+| `CompareJobsActivity`    | Enables users to select multiple jobs from the database to compare, or to view existing comparison data.                                   |
+| `CompareResultActivity`  | Shows the comparison results for selected jobs, including detailed rankings or side-by-side contrasts.                                      |
+| `EditCurrentJobActivity` | UI for editing the “current job,” letting users update salary, location, allowances, etc.                                                  |
+| `EnterJobOfferActivity`  | UI for entering a new job or job offer, capturing details like job title, salary, benefits, and so forth.                                   |
+| `JobAdapter`             | Used in a list or `RecyclerView` to map `Job`/`JobOffer` models to UI list items.                                                           |
+
+---
+
+#### Controller Layer
+
+| **Class**                | **Responsibility**                                                                                                          |
+|--------------------------|-----------------------------------------------------------------------------------------------------------------------------|
+| `ComparisonManager`      | Orchestrates higher-level comparison logic against the database, potentially delegating to `JobRanker` for scoring and sorting. Provides APIs to the UI. |
+| `JobManager`             | Encapsulates CRUD operations on `Job` and `JobOffer`, relying on `JobDao` under the hood.                                    |
+| `SettingsManager`        | Manages reading and writing of `ComparisonSettings`, relying on `SettingsDao`.                                               |
+
+---
+
+#### DAO Layer
+
+| **Class**     | **Responsibility**                                                                                                     |
+|---------------|------------------------------------------------------------------------------------------------------------------------|
+| `AppDatabase` | The Room-defined abstract database class, holding references to `JobDao`, `SettingsDao`, etc., and configuring the DB. |
+| `JobDao`      | Defines CRUD operations for `Job` and `JobOffer` tables. Under the covers, it uses SQLite via Room.                    |
+| `SettingsDao` | Defines CRUD operations for `ComparisonSettings` in the database.                                                      |
+
+---
+
+#### Model Layer
+
+| **Class**            | **Responsibility**                                                                                 |
+|----------------------|----------------------------------------------------------------------------------------------------|
+| `ComparisonSettings` | Stores user-defined weighting factors for comparing different job attributes (salary, bonus, etc.).|
+| `Job`                | Represents a base job entity with standard fields like salary, location, and title. Persistable via Room. |
+| `JobOffer`           | A subclass or variation of `Job` with additional “offer-specific” fields, also stored in Room.     |
+
+---
+
+#### Service Layer
+
+| **Class**       | **Responsibility**                                                                        |
+|-----------------|-------------------------------------------------------------------------------------------|
+| `JobComparison` | Encapsulates logic for comparing two jobs and determining outcome details (differences, winner/loser). |
+| `JobRanker`     | Ranks multiple jobs by assigning scores based on `ComparisonSettings` weights, resulting in job ordering or best pick. |
+
+---
 
 #### **Class Diagram**
 
-![Class Diagram](./images/design_2rd.png)
+![Class Diagram](./images/design_3rd.png)
 
 ### **3.2 Other Diagrams**
 
