@@ -63,6 +63,8 @@ public class JobOfferTest {
         assertEquals("Offer source should match", "LinkedIn", baseJobOffer.getOfferSource());
         assertEquals("Valid until timestamp should match", 1735689600000L, baseJobOffer.getValidUntil());
         assertEquals("Status should match", "Pending", baseJobOffer.getStatus());
+        System.out.println("Test Pass, JO-1A testJobOfferInheritance.");
+
 
     }
 
@@ -101,6 +103,7 @@ public class JobOfferTest {
                 0f, jobOffer.getYearlyBonus(), 0.001f);
         assertEquals("Employee discount should be  0 when negative",
                 0f, jobOffer.getEmployeeDiscount(), 0.001f);
+        System.out.println("Test Pass, JO-1B1 testJobOffer_InvalidValue.");
     }
 
     /**
@@ -133,6 +136,8 @@ public class JobOfferTest {
         // The setter should clamp the employee discount to the maximum allowed value.
         assertEquals("Employee discount should be clamped to the maximum allowed value",
                 maxAllowedDiscount, jobOffer.getEmployeeDiscount(), 0.001f);
+
+        System.out.println("Test Pass, JO-1B2 testJobOffer_AboveRange.");
     }
 }
 
