@@ -17,10 +17,6 @@ ComparisonSettingTest {
     /**
      * CS-1 Instantiation.
      * Verify that creating a ComparisonSettings object defaults weights properly
-     * Steps:
-     * 1. Instantiate ComparisonSettings without parameters
-     * 2. Check default attribute values (salaryWeight=1, bonusWeight=1, etc.)
-     * Expect: Default values are set as document
      */
 
     @Test
@@ -34,18 +30,12 @@ ComparisonSettingTest {
         assertEquals(1, settings.getHealthInsuranceWeight());
         assertEquals(1, settings.getDiscountWeight()); // Employee discount
         assertEquals(1, settings.getAdoptionWeight());
+        System.out.println("Test Pass, CS-1 testDefaultInstantiation.");
 
     }
 
     /**
-     * CS-2: Attribute Update
-     * Confirm that attributes can be updated correctly and that the clamping logic works.
-     * Steps:
-     * 1. Instantiate ComparisonSettings
-     * 2. Set weight attributes to new values
-     * 3. Validate updated attributes
-     * Steps:
-     * Updated values reflect correctly in the instance
+     * CS-2A: Attribute Update
      */
     @Test
     public void testAttributeUpdate(){
@@ -70,9 +60,12 @@ ComparisonSettingTest {
         assertEquals(9, settings.getBonusWeight());
         assertEquals(8, settings.getAdoptionWeight());
 
+        System.out.println("Test Pass, CS-2A testAttributeUpdate.");
+
     }
 
     /**
+     * CS-2B
      * negative test: parameter clamping
      * verify that out of bound values will be clamped to the correct range.
      */
@@ -95,6 +88,7 @@ ComparisonSettingTest {
         assertEquals("Health insurance weight should be 9", 9, settings.getHealthInsuranceWeight());
         assertEquals("Discount weight should be 0", 0, settings.getDiscountWeight());
         assertEquals("Adoption weight should be  9", 9, settings.getAdoptionWeight());
+        System.out.println("Test Pass, CS-2B testAttributeUpdateNegative.");
     }
 
 }

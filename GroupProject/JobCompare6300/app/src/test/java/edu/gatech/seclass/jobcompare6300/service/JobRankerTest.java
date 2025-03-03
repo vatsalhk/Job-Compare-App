@@ -11,19 +11,11 @@ import java.util.List;
 
 public class JobRankerTest {
     /**
-     * JR-1: rankJobByScore()
-     * Verify the ranking of jobs by computed score
-     * 1. Create a list of jobs with various attributes
-     * 2. Call method
-     * 3. Check order
-     * Expected results: Jobs are sorted by descending or ascending score as intended
+     * JR-1A: rankJobByScore()
      */
 
-    /**
-     * Positive test: valid Job list
-     */
     @Test
-    public void testRankJobByScore(){
+    public void RankJobByScore(){
 
         ComparisonSettings settings = new ComparisonSettings(); // use default value 1 for simplicity
         JobRanker ranker = new JobRanker(settings);
@@ -74,27 +66,29 @@ public class JobRankerTest {
         assertEquals("The first job should be job3 ", job3, sortedJobs.get(0));
         assertEquals("The second job should be job2 ", job2, sortedJobs.get(1));
         assertEquals("The third job should be job1 ", job1, sortedJobs.get(2));
+        System.out.println("Test Pass, JR1A, RankJobByScore");
+
 
     }
 
 
     /**
-     * Negative test: invalid job list or list with null input.
-     * Test 1: verify that passing a null list to rankJobsByScore() throws a NullPointerException.
-     * Test 2: verify that passing a list containing a null element throws a NullPointerException.
-     *
+     * JR-1B1
      */
     @Test (expected = NullPointerException.class)
-    public void testRankJobByScore_NullList(){
+    public void RankJobByScore_NullList(){
         ComparisonSettings settings = new ComparisonSettings();
         JobRanker ranker = new JobRanker(settings);
         // Pass null instead of a list
         ranker.rankJobsByScore(null);
+        System.out.println("Test Pass, JR1B1, RankJobByScore_NullList");
 
     }
-
+    /**
+     * JR-1B2
+     */
     @Test (expected = NullPointerException.class)
-    public void testRankJobByScore_ListwithNull(){
+    public void RankJobByScore_ListwithNull(){
         ComparisonSettings settings = new ComparisonSettings();
         JobRanker ranker = new JobRanker(settings);
 
@@ -103,6 +97,7 @@ public class JobRankerTest {
         jobs.add(null);       // an invalid entry
 
         ranker.rankJobsByScore(jobs);
+        System.out.println("Test Pass, JR1B2, RankJobByScore_ListwithNull");
 
     }
 
