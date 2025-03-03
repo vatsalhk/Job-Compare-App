@@ -22,7 +22,7 @@ import edu.gatech.seclass.jobcompare6300.model.Job;
  * Instrumentation test to verify persistent database update.
  */
 @RunWith(AndroidJUnit4.class)
-public class PersistentDatabaseTest {
+public class AppDatabasePersistentTest {
 
     private static final String TAG = "PersistentDatabaseTest";
     private AppDatabase db;

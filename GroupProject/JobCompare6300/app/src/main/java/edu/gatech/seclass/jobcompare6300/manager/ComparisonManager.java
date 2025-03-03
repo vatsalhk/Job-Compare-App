@@ -22,7 +22,7 @@ public class ComparisonManager {
     private final SettingsDao settingsDao;
 
 
-    private ComparisonManager(Context context) {
+    protected ComparisonManager(Context context) {
         AppDatabase db = AppDatabase.getInstance(context);
         this.executor = db.getDatabaseExecutor();
         this.jobDao = db.jobDao();
@@ -36,6 +36,9 @@ public class ComparisonManager {
         return instance;
     }
 
+    public static void setInstanceForTesting(ComparisonManager testInstance) {
+        instance = testInstance;
+    }
 
     public void isCompareAvailable(DataCallback<Boolean> callback) {
         executor.execute(() -> {

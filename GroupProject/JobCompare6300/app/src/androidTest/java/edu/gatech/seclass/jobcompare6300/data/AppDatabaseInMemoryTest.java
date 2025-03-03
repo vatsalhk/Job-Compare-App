@@ -18,7 +18,7 @@ import java.util.List;
 import edu.gatech.seclass.jobcompare6300.model.Job;
 
 @RunWith(AndroidJUnit4.class)
-public class AppDatabaseTest {
+public class AppDatabaseInMemoryTest {
 
     private AppDatabase db;
     private JobDao jobDao;
