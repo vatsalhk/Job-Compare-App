@@ -30,6 +30,7 @@ ComparisonSettingTest {
         assertEquals(1, settings.getHealthInsuranceWeight());
         assertEquals(1, settings.getDiscountWeight()); // Employee discount
         assertEquals(1, settings.getAdoptionWeight());
+        System.out.println("Test Pass, CS-1 testDefaultInstantiation.");
 
     }
 
@@ -59,6 +60,8 @@ ComparisonSettingTest {
         assertEquals(9, settings.getBonusWeight());
         assertEquals(8, settings.getAdoptionWeight());
 
+        System.out.println("Test Pass, CS-2A testAttributeUpdate.");
+
     }
 
     /**
@@ -85,6 +88,7 @@ ComparisonSettingTest {
         assertEquals("Health insurance weight should be 9", 9, settings.getHealthInsuranceWeight());
         assertEquals("Discount weight should be 0", 0, settings.getDiscountWeight());
         assertEquals("Adoption weight should be  9", 9, settings.getAdoptionWeight());
+        System.out.println("Test Pass, CS-2B testAttributeUpdateNegative.");
     }
 
 }
