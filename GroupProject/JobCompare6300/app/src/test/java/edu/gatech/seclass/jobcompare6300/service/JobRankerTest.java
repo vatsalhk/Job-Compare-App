@@ -66,6 +66,8 @@ public class JobRankerTest {
         assertEquals("The first job should be job3 ", job3, sortedJobs.get(0));
         assertEquals("The second job should be job2 ", job2, sortedJobs.get(1));
         assertEquals("The third job should be job1 ", job1, sortedJobs.get(2));
+        System.out.println("Test Pass, JR1A, RankJobByScore");
+
 
     }
 
@@ -79,6 +81,7 @@ public class JobRankerTest {
         JobRanker ranker = new JobRanker(settings);
         // Pass null instead of a list
         ranker.rankJobsByScore(null);
+        System.out.println("Test Pass, JR1B1, RankJobByScore_NullList");
 
     }
     /**
@@ -94,6 +97,7 @@ public class JobRankerTest {
         jobs.add(null);       // an invalid entry
 
         ranker.rankJobsByScore(jobs);
+        System.out.println("Test Pass, JR1B2, RankJobByScore_ListwithNull");
 
     }
 
