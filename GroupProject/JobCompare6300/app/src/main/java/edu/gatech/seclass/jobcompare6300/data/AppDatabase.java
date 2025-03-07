@@ -54,7 +54,7 @@ public abstract class AppDatabase extends RoomDatabase {
         Log.d("AppDatabase", "Initializing database with default settings and basic jobs if db is empty");
         databaseWriteExecutor.execute(() -> {
             insertDefaultSettings(instance.settingsDao());
-            insertBasicJobs(instance.jobDao());
+            //insertBasicJobs(instance.jobDao());
         });
 
         return instance;
