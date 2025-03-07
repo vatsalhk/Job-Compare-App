@@ -8,7 +8,7 @@
     <string name="yearly_salary">Yearly Salary ($)</string>
     <string name="yearly_bonus">Yearly Bonus ($)</string>
     <string name="tuition_reimbursement">Tuition Reimbursement ($0 - $15000)</string>
-    <string name="health_insurance">Health Insurance ($0 - $1000 + 2% AYS)</string>
+    <string name="health_insurance">Health Insurance ($0 - $1000)</string>
     <string name="employee_discount">Employee Product Discount (Up to 18% of Salary)</string>
     <string name="child_adoption">Child Adoption Assistance ($0 - $30000)</string>
     <string name="save_job_details">Save Job Details</string>
