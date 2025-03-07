@@ -93,6 +93,18 @@ public class MainActivity extends AppCompatActivity {
         checkJobDbAndEnableComparison();
     }
 
+    /**
+     * added onResume() to call checkJobDbAndEnableComparison() in case
+     * user comes back to Main Activity after adding current job or job offer
+     * which should enable Compare Job Offers button if there are now 2 records
+     * in jobs table
+     */
+    @Override
+    protected void onResume(){
+        super.onResume();
+        checkJobDbAndEnableComparison();
+    }
+
     public void setComparisonManager(ComparisonManager manager) {
         this.comparisonManager = manager;
     }
@@ -112,7 +124,7 @@ public class MainActivity extends AppCompatActivity {
                     });
                 } else {
                     btnCompareJobs.setEnabled(false);
-                    Toast.makeText(this, "Please enter your current job first!", Toast.LENGTH_LONG).show();
+                    //Toast.makeText(this, "Please enter your current job first!", Toast.LENGTH_LONG).show();
                 }
             });
         });
