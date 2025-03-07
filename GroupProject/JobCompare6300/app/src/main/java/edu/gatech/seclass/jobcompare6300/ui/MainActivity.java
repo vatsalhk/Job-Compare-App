@@ -41,6 +41,7 @@ import edu.gatech.seclass.jobcompare6300.manager.ComparisonManager;
 //}
 
 public class MainActivity extends AppCompatActivity {
+    private ComparisonManager comparisonManager;
     private Button btnEditCurrentJob;
     private Button btnEnterJobOffer;
     private Button btnSettings;
@@ -50,6 +51,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_new);
+
+        comparisonManager = ComparisonManager.getInstance(this);
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -90,12 +93,16 @@ public class MainActivity extends AppCompatActivity {
         checkJobDbAndEnableComparison();
     }
 
+    public void setComparisonManager(ComparisonManager manager) {
+        this.comparisonManager = manager;
+    }
+
     /**
      * check whether there is a current job or two job offers to compare
      * if there is not, disable the "Compare Jobs" button
      */
     private void checkJobDbAndEnableComparison() {
-        ComparisonManager.getInstance(this).isCompareAvailable(available -> {
+        comparisonManager.isCompareAvailable(available -> {
             runOnUiThread(() -> {
                 if (available) {
                     btnCompareJobs.setEnabled(true);

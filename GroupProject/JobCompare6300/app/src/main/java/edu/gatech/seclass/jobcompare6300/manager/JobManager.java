@@ -1,6 +1,7 @@
 package edu.gatech.seclass.jobcompare6300.manager;
 
 import android.content.Context;
+import android.util.Log;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -14,7 +15,7 @@ public class JobManager {
     private final JobDao jobDao;
     private final ExecutorService executor;
 
-    private JobManager(Context context) {
+    protected JobManager(Context context) {
         AppDatabase db = AppDatabase.getInstance(context);
         this.jobDao = db.jobDao();
         this.executor = db.getDatabaseExecutor();
@@ -27,54 +28,86 @@ public class JobManager {
         return instance;
     }
 
+    public static void setInstanceForTesting(JobManager testInstance) {
+        instance = testInstance;
+    }
+
     public void insertJob(Job job) {
         executor.execute(() -> jobDao.insertJob(job));
     }
 
     public void insertJob(Job job, DataCallback<Long> callback) {
         executor.execute(() -> {
-            long id = jobDao.insertJob(job);
-            callback.onDataLoaded(id);
+            try {
+                long id = jobDao.insertJob(job);
+                callback.onDataLoaded(id);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
         });
     }
 
     public void updateJob(Job job) {
+//        Log.d("JobManager", "Updating job: " + job + " with id: " + job.getId());
         executor.execute(() -> jobDao.updateJob(job));
     }
 
     public void updateJob(Job job, DataCallback<Integer> callback) {
         executor.execute(() -> {
-            int rowsAffected = jobDao.updateJob(job);
-            callback.onDataLoaded(rowsAffected);
+            try {
+                int rowsAffected = jobDao.updateJob(job);
+                callback.onDataLoaded(rowsAffected);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
         });
     }
 
-    public void deleteJob(Job job) {
-        executor.execute(() -> jobDao.deleteJob(job));
+    public void deleteJob(Job job, DataCallback<Integer> callback) {
+        executor.execute(() -> {
+            try {
+                int rowsAffected = jobDao.deleteJob(job);
+                callback.onDataLoaded(rowsAffected);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        });
     }
 
     public void getCurrentJob(DataCallback<Job> callback) {
         executor.execute(() -> {
-            Job job = jobDao.getCurrentJob();
-            callback.onDataLoaded(job);
+            try {
+                Job job = jobDao.getCurrentJob();
+                callback.onDataLoaded(job);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
         });
     }
 
     public void getJobById(long jobId, DataCallback<Job> callback) {
         executor.execute(() -> {
-            Job job = jobDao.getJobById(jobId);
-            callback.onDataLoaded(job);
+            try {
+                Job job = jobDao.getJobById(jobId);
+                callback.onDataLoaded(job);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
         });
     }
 
     public void getAllJobs(DataCallback<List<Job>> callback) {
         executor.execute(() -> {
-            List<Job> jobs = jobDao.getAllJobs();
-            callback.onDataLoaded(jobs);
+            try {
+                List<Job> jobs = jobDao.getAllJobs();
+                callback.onDataLoaded(jobs);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
         });
     }
 
     public interface DataCallback<T> {
-        void onDataLoaded(T data);
+        void onDataLoaded(T data) throws InterruptedException;
     }
 }
