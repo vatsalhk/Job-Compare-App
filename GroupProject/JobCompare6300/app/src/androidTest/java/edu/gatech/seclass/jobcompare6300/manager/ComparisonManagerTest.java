@@ -41,8 +41,9 @@ public class ComparisonManagerTest {
         comparisonManager = ComparisonManager.getInstance(context);
         jobManager = JobManager.getInstance(context);
 
-        job1 = new Job("Paycom",
+        job1 = new Job(
                 "Software Developer",
+                "Paycom",
                 "Dallas",
                 "TX",
                 124,
@@ -55,8 +56,9 @@ public class ComparisonManagerTest {
                 false);
 
         // Consider job2 as current job
-        job2 = new Job("Microsoft",
+        job2 = new Job(
                 "Software Tester",
+                "Microsoft",
                 "Seattle",
                 "WA",
                 149,
