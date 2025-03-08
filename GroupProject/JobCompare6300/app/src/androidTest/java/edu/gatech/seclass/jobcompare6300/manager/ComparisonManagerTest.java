@@ -32,6 +32,7 @@ public class ComparisonManagerTest {
     private Job job2;
     private ComparisonSettings comparisonSettings;
 
+
     @Before
     public void before() {
         Context context = ApplicationProvider.getApplicationContext();
@@ -81,6 +82,7 @@ public class ComparisonManagerTest {
         db.close();
     }
 
+
     /*
     Test isCompareAvailable
      */
@@ -107,6 +109,7 @@ public class ComparisonManagerTest {
         Log.d("ComparisonManagerTest","Pass: testIsCompareAvailable");
     }
 
+
     /*
     CM-2: Test rankJobs()
     Test list of jobs returned rank job function
@@ -128,6 +131,7 @@ public class ComparisonManagerTest {
 
         Log.d("ComparisonManagerTest","Pass: testGetRankedJobs");
     }
+
 
     /*
     CM-1: Test compareJobs()
@@ -151,7 +155,9 @@ public class ComparisonManagerTest {
         });
     }
 
+
     /*
+    CM-1: Test compareJobs()
     Test comparison between two jobs (current job or job offers)
      */
     @Test
