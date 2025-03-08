@@ -54,9 +54,9 @@
             android:id="@+id/cost_of_living"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="Cost of Living Index (e.g., 100)"
-            android:inputType="numberDecimal" />
+            android:hint="Cost of Living Index (0 - 250)"
+            android:inputType="numberDecimal"
+            android:layout_marginTop="8dp" />
 
         <!-- Salary -->
         <EditText
@@ -90,9 +90,9 @@
             android:id="@+id/health_insurance"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:hint="Health Insurance ($0 - $1000)"
-            android:inputType="numberDecimal" />
+            android:hint="Health Insurance ($0 - $1000 + 2% AYS)"
+            android:inputType="numberDecimal"
+            android:layout_marginTop="8dp" />
 
         <!-- Employee Discount -->
         <EditText
@@ -166,8 +166,7 @@
                 android:text="Clear All The Contents"
                 android:backgroundTint="@android:color/holo_red_light"
                 android:textColor="@color/white"
-                android:padding="12dp"
-                android:enabled="true" />
+                android:padding="12dp" />
         </LinearLayout>
 
     </LinearLayout>
