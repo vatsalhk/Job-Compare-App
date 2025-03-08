@@ -25,6 +25,10 @@ public class SettingsManager {
         }
         return instance;
     }
+    // Testing setter to override the singleton instance
+    public static void setInstanceForTesting(SettingsManager testInstance) {
+        instance = testInstance;
+    }
 
     public void insertSettings(ComparisonSettings settings) {
         executor.execute(() -> settingsDao.insertSettings(settings));
@@ -52,4 +56,6 @@ public class SettingsManager {
     public interface DataCallback<T> {
         void onDataLoaded(T data) throws InterruptedException;
     }
+
+
 }

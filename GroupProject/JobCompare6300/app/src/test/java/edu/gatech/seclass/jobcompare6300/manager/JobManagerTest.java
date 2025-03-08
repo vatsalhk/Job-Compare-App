@@ -174,11 +174,9 @@ public class JobManagerTest {
     }
 
 
-
     /**
      * JM-6 get JobID
      * */
-
 
     @Test
     public void testGetJobById() {

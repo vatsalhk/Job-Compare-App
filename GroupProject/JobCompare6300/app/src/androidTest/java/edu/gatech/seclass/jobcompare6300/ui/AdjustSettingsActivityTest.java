@@ -10,6 +10,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.isEnabled;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.assertNotNull;
 
 import android.content.Context;
 
@@ -19,6 +20,10 @@ import androidx.test.espresso.Espresso;
 import androidx.test.espresso.intent.rule.IntentsRule;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.platform.app.InstrumentationRegistry;
+import androidx.test.uiautomator.By;
+import androidx.test.uiautomator.UiDevice;
+import androidx.test.uiautomator.UiObject2;
+import androidx.test.uiautomator.Until;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -31,6 +36,7 @@ import edu.gatech.seclass.jobcompare6300.model.ComparisonSettings;
 import edu.gatech.seclass.jobcompare6300.manager.FakeSettingsManager;
 
 // verify key ui component are displayed, simulates changes in seekbar, test click and cancel
+// use UiAutomator to detect the transient UI elements (toast)
 
 @RunWith(AndroidJUnit4.class)
 public class AdjustSettingsActivityTest {
@@ -43,10 +49,11 @@ public class AdjustSettingsActivityTest {
     private FakeSettingsManager fakeSettingsManager;
 
     @Before
-    public void setUp(){
+    public void setUp() {
         // obtain a context from the test environment
         Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
-        new FakeSettingsManager(context);
+        FakeSettingsManager fakeSettingsManager = new FakeSettingsManager(context);
+        SettingsManager.setInstanceForTesting(fakeSettingsManager);
     }
 
 
@@ -72,6 +79,7 @@ public class AdjustSettingsActivityTest {
         onView(withId(R.id.salary_value)).check(matches(withText("Weight: " + testProgress)));
     }
 
+
     @Test
     public void testCancelButton() {
         onView(withId(R.id.btn_cancel_settings)).perform(click());
@@ -91,5 +99,7 @@ public class AdjustSettingsActivityTest {
                 .check(matches(isDisplayed()));
 
     }
+
 }
+
 
