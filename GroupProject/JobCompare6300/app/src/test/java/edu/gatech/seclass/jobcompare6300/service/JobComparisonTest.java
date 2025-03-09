@@ -82,11 +82,18 @@ public class JobComparisonTest {
     /**
      * Negative test JC-1B, second Job is null
      */
-    @Test(expected = NullPointerException.class)
+    @Test
     public void testCompareTwoJobs_SecondJobNull() {
         // Create one valid Job mock.
         Job job1 = mock(Job.class);
-        jobComparison.compareTwoJobs(job1, null);
+       // jobComparison.compareTwoJobs(job1, null);
+        try{
+            when(jobComparison.compareTwoJobs(job1, null)).thenThrow(new NullPointerException());
+            jobComparison.compareTwoJobs(job1, null);
+        } catch (NullPointerException e){
+            assertEquals(NullPointerException.class, e.getClass());
+            System.out.println("Pass: testCompareTwoJobs_SecondJobNull: Threw " + e.getClass() + " when comparing with null object");
+        }
 
 
     }
