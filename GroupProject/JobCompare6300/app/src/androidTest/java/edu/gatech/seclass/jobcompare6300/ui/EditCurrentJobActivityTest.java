@@ -79,6 +79,7 @@ public class EditCurrentJobActivityTest {
         Log.d("EditCurrentJobActivityTest","Pass: testCancelButton");
     }
 
+
     /*
     Test clear button click
      */
@@ -111,6 +112,7 @@ public class EditCurrentJobActivityTest {
 
         Log.d("EditCurrentJobActivityTest","Pass: testClearButton");
     }
+
 
     /*
     IT-4: Test Current Job activity functionality
