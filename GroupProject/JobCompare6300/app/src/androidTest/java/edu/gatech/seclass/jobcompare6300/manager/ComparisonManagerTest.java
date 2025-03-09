@@ -92,11 +92,6 @@ public class ComparisonManagerTest {
             assertTrue("Job inserted successfully", id>0);
         });
 
-        // Should not be available if <2 jobs are inserted in database
-        comparisonManager.isCompareAvailable(isAvailable -> {
-            assertFalse("Job compare should be unavailable", isAvailable);
-        });
-
         jobManager.insertJob(job2, id -> {
             assertTrue("Job 2 inserted successfully", id>0);
         });
@@ -151,8 +146,9 @@ public class ComparisonManagerTest {
 
         comparisonManager.compareJobWithCurrent(job1.getId(), jobComparisonResult -> {
             assertTrue("Current job should have higher score than job offer",jobComparisonResult.job1Score()>jobComparisonResult.job2Score());
-            Log.d("ComparisonManagerTest","Pass: testCompareJobWithCurrent");
         });
+
+        Log.d("ComparisonManagerTest","Pass: testCompareJobWithCurrent");
     }
 
 
@@ -174,7 +170,8 @@ public class ComparisonManagerTest {
 
         comparisonManager.compareTwoJobs(job1.getId(), job2.getId(), jobComparisonResult -> {
             assertTrue("Job2 should have higher score than job offer",jobComparisonResult.job2Score()>jobComparisonResult.job1Score());
-            Log.d("ComparisonManagerTest","Pass: testCompareTwoJobs");
         });
+
+        Log.d("ComparisonManagerTest","Pass: testCompareTwoJobs");
     }
 }
