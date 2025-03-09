@@ -146,12 +146,12 @@ public class EnterJobOfferActivityTest {
         onView(withId(R.id.btn_another_offer)).perform(click());
 
         // Check inserted job is being retrieved
-//        jobManager.getAllJobs((listOfJobs) -> {
-//            int insertedJobID = listOfJobs.size()-1;
-//            Job insertedJob = listOfJobs.get(insertedJobID);
-//            assertEquals("Meta",insertedJob.getCompany());
-//            assertEquals("Software Tester",insertedJob.getTitle());
-//        });
+        jobManager.getAllJobs((listOfJobs) -> {
+            int insertedJobID = listOfJobs.size()-1;
+            Job insertedJob = listOfJobs.get(insertedJobID);
+            assertEquals("Meta",insertedJob.getCompany());
+            assertEquals("Software Tester",insertedJob.getTitle());
+        });
 
         // Verify all form field values are cleared
         onView(withId(R.id.title)).check(matches(withText("")));
