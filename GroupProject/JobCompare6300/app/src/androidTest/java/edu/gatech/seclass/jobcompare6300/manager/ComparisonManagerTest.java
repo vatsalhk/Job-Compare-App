@@ -139,8 +139,8 @@ public class ComparisonManagerTest {
             job1.setId(id);
         });
 
-        // Insert current job for comparison
-        jobManager.insertJob(job2, id -> {
+        // Insert/Update current job for comparison
+        jobManager.updateJob(job2, id -> {
             job2.setId(id);
         });
 
