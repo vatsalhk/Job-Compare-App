@@ -71,17 +71,22 @@ public class EnterJobOfferActivity extends AppCompatActivity {
         });
 
         btnAnotherOffer.setOnClickListener(v -> {
-            titleInput.setText("");
-            companyInput.setText("");
-            locationInput.setText("");
-            costOfLivingInput.setText("");
-            salaryInput.setText("");
-            bonusInput.setText("");
-            tuitionInput.setText("");
-            healthInsuranceInput.setText("");
-            employeeDiscountInput.setText("");
-            childAdoptionInput.setText("");
-            saved = false;
+            if (validateInput()) {
+                saveJobOffer();
+                if (saved) {
+                    titleInput.setText("");
+                    companyInput.setText("");
+                    locationInput.setText("");
+                    costOfLivingInput.setText("");
+                    salaryInput.setText("");
+                    bonusInput.setText("");
+                    tuitionInput.setText("");
+                    healthInsuranceInput.setText("");
+                    employeeDiscountInput.setText("");
+                    childAdoptionInput.setText("");
+                    saved = false;
+                }
+            }
         });
 
 //        btnCompare.setEnabled(currentJob != null);
@@ -185,12 +190,16 @@ public class EnterJobOfferActivity extends AppCompatActivity {
             locationInput.setError("Location must be in 'City, State' format");
             return false;
         }
+        if (TextUtils.isEmpty(costOfLivingInput.getText()) || Float.parseFloat(costOfLivingInput.getText().toString()) <= 0) {
+            costOfLivingInput.setError("Valid index required (greater than 0)");
+            return false;
+        }
         if (TextUtils.isEmpty(salaryInput.getText()) || Float.parseFloat(salaryInput.getText().toString()) < 0) {
             salaryInput.setError("Valid salary required");
             return false;
         }
         if (TextUtils.isEmpty(bonusInput.getText()) || Float.parseFloat(bonusInput.getText().toString()) < 0) {
-            bonusInput.setError("Valid bonus required");
+            bonusInput.setError("Valid bonus required (0 if none)");
             return false;
         }
         if (TextUtils.isEmpty(tuitionInput.getText()) || Float.parseFloat(tuitionInput.getText().toString()) < 0 || Float.parseFloat(tuitionInput.getText().toString()) > 15000) {
@@ -198,11 +207,11 @@ public class EnterJobOfferActivity extends AppCompatActivity {
             return false;
         }
         if (TextUtils.isEmpty(healthInsuranceInput.getText()) || Float.parseFloat(healthInsuranceInput.getText().toString()) < 0 || Float.parseFloat(healthInsuranceInput.getText().toString()) > 1000) {
-            healthInsuranceInput.setError("Valid health insurance required (0 - 1000 + 2% AYS)");
+            healthInsuranceInput.setError("Valid health insurance required (0 - 1000)");
             return false;
         }
         if (TextUtils.isEmpty(employeeDiscountInput.getText()) || Float.parseFloat(employeeDiscountInput.getText().toString()) < 0 || Float.parseFloat(employeeDiscountInput.getText().toString()) > 0.18 * Float.parseFloat(salaryInput.getText().toString())) {
-            employeeDiscountInput.setError("Valid employee discount required");
+            employeeDiscountInput.setError("Valid employee discount required (0 - " + 0.18 * Float.parseFloat(salaryInput.getText().toString()) + ")");
             return false;
         }
         if (TextUtils.isEmpty(childAdoptionInput.getText()) || Float.parseFloat(childAdoptionInput.getText().toString()) < 0 || Float.parseFloat(childAdoptionInput.getText().toString()) > 30000) {

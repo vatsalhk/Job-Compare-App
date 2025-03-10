@@ -38,7 +38,12 @@ public class JobAdapter extends ArrayAdapter<Job> {
         TextView scoreView = convertView.findViewById(R.id.job_score);
         CheckBox checkBox = convertView.findViewById(R.id.job_checkbox);
 
-        titleView.setText(job.getTitle());
+        if (job.isCurrentJob()) {
+            titleView.setText(job.getTitle() + " (current job)");
+        }
+        else {
+            titleView.setText(job.getTitle());
+        }
         companyView.setText(job.getCompany());
         scoreView.setText(String.format("%.1f", job.getCalculatedScore()));
 
