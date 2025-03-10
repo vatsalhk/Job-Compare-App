@@ -124,7 +124,7 @@ public class MainActivity extends AppCompatActivity {
                     });
                 } else {
                     btnCompareJobs.setEnabled(false);
-                    //Toast.makeText(this, "Please enter your current job first!", Toast.LENGTH_LONG).show();
+                    Toast.makeText(this, "You need at least 2 jobs to enable Compare Job Offers!", Toast.LENGTH_LONG).show();
                 }
             });
         });
