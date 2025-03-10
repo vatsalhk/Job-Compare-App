@@ -22,8 +22,8 @@ public class ToastMatcher extends TypeSafeMatcher<Root> {
     @Override
     public boolean matchesSafely(Root root) {
         int type = root.getWindowLayoutParams().get().type;
-        Log.d("ToastMatcher", "Toast window type: " + type);
-        if (type == WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY|| type == WindowManager.LayoutParams.TYPE_TOAST || type == WindowManager.LayoutParams.TYPE_BASE_APPLICATION) {
+
+        if (type == WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY)  {
 
             IBinder windowToken = root.getDecorView().getWindowToken();
             IBinder appToken = root.getDecorView().getApplicationWindowToken();
