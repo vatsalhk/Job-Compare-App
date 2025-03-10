@@ -44,21 +44,21 @@ public class SettingsManagerTest {
         settingsDao = db.settingsDao();
 
         defaultSettings.setRemarkName("Default Settings");
-        defaultSettings.setSalaryWeight(1);
-        defaultSettings.setBonusWeight(1);
-        defaultSettings.setTuitionWeight(1);
-        defaultSettings.setHealthInsuranceWeight(1);
-        defaultSettings.setDiscountWeight(1);
-        defaultSettings.setAdoptionWeight(1);
+        defaultSettings.setSalaryWeight(2);
+        defaultSettings.setBonusWeight(2);
+        defaultSettings.setTuitionWeight(2);
+        defaultSettings.setHealthInsuranceWeight(2);
+        defaultSettings.setDiscountWeight(2);
+        defaultSettings.setAdoptionWeight(2);
 
         newDefaultSettings.setId(1);
         newDefaultSettings.setRemarkName("Default Settings");
         newDefaultSettings.setSalaryWeight(9);
-        newDefaultSettings.setBonusWeight(9);
+        newDefaultSettings.setBonusWeight(6);
         newDefaultSettings.setTuitionWeight(7);
         newDefaultSettings.setHealthInsuranceWeight(8);
         newDefaultSettings.setDiscountWeight(4);
-        newDefaultSettings.setAdoptionWeight(4);
+        newDefaultSettings.setAdoptionWeight(1);
 
     }
 
@@ -70,40 +70,44 @@ public class SettingsManagerTest {
     @Test
     public void testUpdateSettings() throws InterruptedException {
 
-        CountDownLatch latch = new CountDownLatch(3);
+        CountDownLatch latch = new CountDownLatch(1);
         ExecutorService executor1 = Executors.newSingleThreadExecutor();
         executor1.submit(() -> {
             settingsManager.insertSettings(defaultSettings);
             latch.countDown();
         });
+        latch.await();
         executor1.shutdown();
 
+        CountDownLatch latch2 = new CountDownLatch(1);
         settingsManager.getDefaultSettings(def -> {
             checkUpdatedSettings1 = def;
-            latch.countDown();
+            latch2.countDown();
         });
+        latch2.await();
 
-        Log.d("SettingsManagerTest","BonusWeight before Update: " + checkUpdatedSettings1.getTuitionWeight());
+        Log.d("SettingsManagerTest","AdoptionWeight before Update: " + checkUpdatedSettings1.getAdoptionWeight());
 
+        CountDownLatch latch3 = new CountDownLatch(1);
         ExecutorService executor3 = Executors.newSingleThreadExecutor();
         executor3.submit(() -> {
             settingsManager.updateSettings(newDefaultSettings);
-            latch.countDown();
+            latch3.countDown();
         });
-        latch.await();
+        latch3.await();
         executor3.shutdown();
 
-        CountDownLatch latch4 = new CountDownLatch(1);
+        //CountDownLatch latch4 = new CountDownLatch(1);
         settingsManager.getDefaultSettings(def2 -> {
             checkUpdatedSettings2 = def2;
-            latch4.countDown();
+            //latch4.countDown();
         });
-        latch4.await();
+        //latch4.await();
 
-        int actualWeight = checkUpdatedSettings2.getBonusWeight();
+        int actualWeight = checkUpdatedSettings2.getAdoptionWeight();
 
-        Log.d("SettingsManagerTest","BonusWeight after Update: " + actualWeight);
-        assertEquals("BonusWeight after Update: ",9, actualWeight);
+        Log.d("SettingsManagerTest","AdoptionWeight after Update: " + actualWeight);
+        assertEquals("AdoptionWeight after Update: ",1, actualWeight);
 
     }
 
