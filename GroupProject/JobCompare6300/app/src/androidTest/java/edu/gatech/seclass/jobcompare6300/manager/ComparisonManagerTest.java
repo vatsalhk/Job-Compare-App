@@ -92,7 +92,7 @@ public class ComparisonManagerTest {
             assertTrue("Job inserted successfully", id>0);
         });
 
-        jobManager.insertJob(job2, id -> {
+        jobManager.updateJob(job2, id -> {
             assertTrue("Job 2 inserted successfully", id>0);
         });
 
@@ -115,7 +115,7 @@ public class ComparisonManagerTest {
         jobManager.insertJob(job1, id -> {
             assertTrue("Job 1 inserted successfully", id>0);
         });
-        jobManager.insertJob(job2, id -> {
+        jobManager.updateJob(job2, id -> {
             assertTrue("Job 2 inserted successfully", id>0);
         });
 
@@ -163,8 +163,8 @@ public class ComparisonManagerTest {
             job1.setId(id);
         });
 
-        // Insert another job offer for comparison
-        jobManager.insertJob(job2, id -> {
+        // Insert/Update another job offer for comparison
+        jobManager.updateJob(job2, id -> {
             job2.setId(id);
         });
 
