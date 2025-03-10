@@ -31,13 +31,20 @@ public class FakeSettingsManager extends SettingsManager {
         }
     }
 
+
     @Override
     public void getDefaultSettings(DataCallback<ComparisonSettings> callback) {
-        callback.onDataLoaded(fakeSettings);
+        try {
+            callback.onDataLoaded(fakeSettings);  // Potential source of InterruptedException
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt(); // Preserve interrupt status
+            System.err.println("FakeSettingsManager: Interrupted while loading fake settings.");
+        }
     }
 
     @Override
     public void updateSettings(ComparisonSettings settings) {
+
         fakeSettings = settings;
     }
 }
