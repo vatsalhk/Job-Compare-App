@@ -54,9 +54,9 @@
             android:id="@+id/cost_of_living"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Cost of Living Index (0 - 250)"
-            android:inputType="numberDecimal"
-            android:layout_marginTop="8dp" />
+            android:layout_marginTop="8dp"
+            android:hint="Cost of Living Index (e.g., 100)"
+            android:inputType="numberDecimal" />
 
         <!-- Salary -->
         <EditText
