@@ -36,8 +36,12 @@ public class SettingsManager {
 
     public void getDefaultSettings(DataCallback<ComparisonSettings> callback) {
         executor.execute(() -> {
-            ComparisonSettings settings = settingsDao.getDefaultSettings();
-            callback.onDataLoaded(settings);
+            try {
+                ComparisonSettings settings = settingsDao.getDefaultSettings();
+                callback.onDataLoaded(settings);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
         });
     }
 
@@ -46,6 +50,6 @@ public class SettingsManager {
     }
 
     public interface DataCallback<T> {
-        void onDataLoaded(T data);
+        void onDataLoaded(T data) throws InterruptedException;
     }
 }
