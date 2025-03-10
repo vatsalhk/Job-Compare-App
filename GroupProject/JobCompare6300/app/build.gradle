@@ -67,7 +67,6 @@ dependencies {
     // androidTestImplementation libs.ext.junit
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'
 
-    //androidTestImplementation: UiAutomator:
-    androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.2.0'
+
 
 }
