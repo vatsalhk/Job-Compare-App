@@ -43,7 +43,7 @@ public abstract class AppDatabase extends RoomDatabase {
                             databaseWriteExecutor.execute(() -> {
                                 Log.d("AppDatabase", "Inserting default settings and basic jobs");
                                 insertDefaultSettings(getInstance(context).settingsDao());
-                                insertBasicJobs(getInstance(context).jobDao());
+                                //insertBasicJobs(getInstance(context).jobDao());
                             });
                         }
                     })
