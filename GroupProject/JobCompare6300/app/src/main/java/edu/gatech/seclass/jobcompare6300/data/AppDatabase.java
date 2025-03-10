@@ -1,6 +1,7 @@
 package edu.gatech.seclass.jobcompare6300.data;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.VisibleForTesting;
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
@@ -42,7 +43,7 @@ public abstract class AppDatabase extends RoomDatabase {
                             databaseWriteExecutor.execute(() -> {
                                 Log.d("AppDatabase", "Inserting default settings and basic jobs");
                                 insertDefaultSettings(getInstance(context).settingsDao());
-                                insertBasicJobs(getInstance(context).jobDao());
+                                //insertBasicJobs(getInstance(context).jobDao());
                             });
                         }
                     })
@@ -53,7 +54,7 @@ public abstract class AppDatabase extends RoomDatabase {
         Log.d("AppDatabase", "Initializing database with default settings and basic jobs if db is empty");
         databaseWriteExecutor.execute(() -> {
             insertDefaultSettings(instance.settingsDao());
-            insertBasicJobs(instance.jobDao());
+            //insertBasicJobs(instance.jobDao());
         });
 
         return instance;
@@ -63,21 +64,27 @@ public abstract class AppDatabase extends RoomDatabase {
         return databaseWriteExecutor;
     }
 
-    private static void insertDefaultSettings(SettingsDao settingsDao) {
+    public static void setInstanceForTesting(AppDatabase testInstance) {
+        instance = testInstance;
+    }
+
+    @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
+    static void insertDefaultSettings(SettingsDao settingsDao) {
         if (settingsDao.getDefaultSettings() == null) {
             ComparisonSettings defaultSettings = new ComparisonSettings();
             defaultSettings.setRemarkName("Default Settings");
-            defaultSettings.setSalaryWeight(5);
-            defaultSettings.setBonusWeight(3);
-            defaultSettings.setTuitionWeight(2);
-            defaultSettings.setHealthInsuranceWeight(4);
+            defaultSettings.setSalaryWeight(1);
+            defaultSettings.setBonusWeight(1);
+            defaultSettings.setTuitionWeight(1);
+            defaultSettings.setHealthInsuranceWeight(1);
             defaultSettings.setDiscountWeight(1);
-            defaultSettings.setAdoptionWeight(2);
+            defaultSettings.setAdoptionWeight(1);
             settingsDao.insertSettings(defaultSettings);
         }
     }
 
-    private static void insertBasicJobs(JobDao jobsDao) {
+    @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
+    static void insertBasicJobs(JobDao jobsDao) {
         // if jobs in db is less than 2, insert basic jobs to activate the comparison
         if (jobsDao.getAllJobs().size() < 2) {
             Job job1 = new Job();

@@ -185,12 +185,12 @@ public class Job {
     }
 
     /**
-     * Range: $0 - ($1000 + 0.02 * YearlySalary).
+     * Range: $0 - $1000.
      * For simplicity, we clamp it here.
      * If your UI or code logic ensures valid input, this is optional.
      */
     public void setHealthInsurance(float healthInsurance) {
-        this.healthInsurance = calculateHealthInsurance(healthInsurance);
+        this.healthInsurance = Math.max(0, Math.min(healthInsurance, 1000f));
     }
 
     public float getEmployeeDiscount() {
@@ -258,14 +258,14 @@ public class Job {
 
     /**
      * Calculates a valid health insurance amount based on the constraints:
-     * range: [0.. (1000 + 0.02 * yearlySalary)].
+     * range: [0.. (1000 + 0.02 * AYS)].
      *
      * @param rawValue The user input or raw value for health insurance.
      * @return A clamped float within the valid range.
      */
     public float calculateHealthInsurance(float rawValue) {
-        float maxPossible = 1000f + 0.02f * getYearlySalary();
-        return Math.max(0f, Math.min(rawValue, maxPossible));
+        float maxPossible = 1000f + 0.02f * getAdjustedYearlySalary();
+        return Math.max(0f, Math.min(rawValue + 0.02f * getAdjustedYearlySalary(), maxPossible));
     }
 
 

@@ -3,6 +3,9 @@ package edu.gatech.seclass.jobcompare6300.model;
 import org.junit.Test;
 
 import static org.junit.Assert.*;
+import org.junit.Before;
+
+
 
 
 public class JobTest {
@@ -12,7 +15,7 @@ public class JobTest {
      * Equation:  AYS = (YearlySalary / CostOfLiving) * 100 (if costOfLiving != 0).
      */
     @Test
-    public void testGetAYS(){
+    public void testGetAYS()throws InterruptedException{
         Job job = new Job ();
         job.setYearlySalary(150000f);
         job.setCostOfLiving(150f);
@@ -48,26 +51,31 @@ public class JobTest {
 
     @Test
     public void testCalculateHealthInsurance(){
-        Job job = new Job ();
+        Job job = new Job();
         job.setYearlySalary(150000f);
-        float maxValue = 1000f + 0.02f * 150000f ;  // maxValue = 4000
+        job.setCostOfLiving(100f);
 
-        // test case 1: value below the range (negative case)
-        float valueBelow = -100f;
-        float calculateBelow = job.calculateHealthInsurance(valueBelow);
-        assertEquals("Health Insurance below the range, 0", 0f, calculateBelow, 0.001f);
+        float adjustedYearlySalary = (150000f / 100f) * 100f;  // AYS = 150000
+        float maxPossible = 1000f + 0.02f * adjustedYearlySalary; // maxPossible = 4000
+
+
+        // test case 1: Edge
+        float valueBelow = 0f;
+        float resultBelow = job.calculateHealthInsurance(valueBelow);
+        assertEquals("Health Insurance below the range should be 3000", 3000f, resultBelow, 0.001f);
 
 
         // test case 2: value above the range (negative case)
         float valueAbove = 5000f;
-        float calculateAbove = job.calculateHealthInsurance(valueAbove);
-        assertEquals("Health Insurance above the range, return maxValue", maxValue, calculateAbove, 0.001f);
+        float resultAbove = job.calculateHealthInsurance(valueAbove);
+        assertEquals("Health Insurance above the range should be clamped to maxPossible", maxPossible, resultAbove, 0.001f);
 
 
         // test case 3: value in the range
-        float valueIn = 2000f;
-        float calculateIn = job.calculateHealthInsurance(valueIn);
-        assertEquals("Health Insurance within the range, return valueIn", valueIn, calculateIn, 0.001f);
+        float valueIn = 100f;
+        float expectedIn = valueIn + 0.02f * adjustedYearlySalary;
+        float resultIn = job.calculateHealthInsurance(valueIn);
+        assertEquals("Health Insurance within the range should be adjusted correctly", expectedIn, resultIn, 0.001f);
 
         System.out.println("Test Pass: J3 testCalculateHealthInsurance");
 
@@ -75,7 +83,7 @@ public class JobTest {
     }
 
     /**
-     * J-4
+     * J-4B
      *
      */
     @Test
@@ -122,6 +130,8 @@ public class JobTest {
 
         System.out.println("Test Pass: J4 testvaluerangeForJob");
     }
+
+
 
 
 

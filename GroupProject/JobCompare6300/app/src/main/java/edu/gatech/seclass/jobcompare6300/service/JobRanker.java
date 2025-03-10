@@ -52,7 +52,7 @@ public class JobRanker {
         float AYS = job.getAdjustedYearlySalary();
         float AYB = job.getAdjustedYearlyBonus();
         float TR = job.getTuitionReimbursement();
-        float HI = job.getHealthInsurance();
+        float HI = job.calculateHealthInsurance(job.getHealthInsurance());
         float EPSD = job.getEmployeeDiscount();
         float CAA = job.getChildAdoptionAssistance() / 5;
 
