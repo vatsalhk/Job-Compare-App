@@ -75,6 +75,14 @@ public class ComparisonManagerTest {
         settingsManager = SettingsManager.getInstance(context);
         comparisonSettings = new ComparisonSettings();
         settingsManager.insertSettings(comparisonSettings);
+
+        jobManager.insertJob(job1, id -> {
+            assertTrue("Job inserted successfully", id>0);
+        });
+
+        jobManager.updateJob(job2, id -> {
+            assertTrue("Job 2 inserted successfully", id>0);
+        });
     }
 
     @After
@@ -87,16 +95,7 @@ public class ComparisonManagerTest {
     Test isCompareAvailable
      */
     @Test
-    public void testIsCompareAvailable() {
-        jobManager.insertJob(job1, id -> {
-            assertTrue("Job inserted successfully", id>0);
-        });
-
-        jobManager.updateJob(job2, id -> {
-            assertTrue("Job 2 inserted successfully", id>0);
-        });
-
-        // Should be available as at least 2 jobs are inserted in database
+    public void testIsCompareAvailable() {// Should be available as at least 2 jobs are inserted in database
         comparisonManager.isCompareAvailable(isAvailable -> {
             assertTrue("Job compare should be available", isAvailable);
         });
@@ -111,14 +110,6 @@ public class ComparisonManagerTest {
      */
     @Test
     public void testGetRankedJobs() {
-        // Inserted two jobs to verify rank function.
-        jobManager.insertJob(job1, id -> {
-            assertTrue("Job 1 inserted successfully", id>0);
-        });
-        jobManager.updateJob(job2, id -> {
-            assertTrue("Job 2 inserted successfully", id>0);
-        });
-
         comparisonManager.getRankedJobs(rankedJobs -> {
             assertEquals("job2 should be 1st ranked.",job2,rankedJobs.get(0f).get(0));
             assertEquals("job1 should be 2st ranked.",job1,rankedJobs.get(1f).get(0));
@@ -134,16 +125,6 @@ public class ComparisonManagerTest {
      */
     @Test
     public void testCompareJobWithCurrent() {
-        // Insert job offer
-        jobManager.insertJob(job1, id -> {
-            job1.setId(id);
-        });
-
-        // Insert/Update current job for comparison
-        jobManager.updateJob(job2, id -> {
-            job2.setId(id);
-        });
-
         comparisonManager.compareJobWithCurrent(job1.getId(), jobComparisonResult -> {
             assertTrue("Current job should have higher score than job offer",jobComparisonResult.job1Score()>jobComparisonResult.job2Score());
         });
@@ -158,16 +139,6 @@ public class ComparisonManagerTest {
      */
     @Test
     public void testCompareTwoJobs() {
-        // Insert job offer
-        jobManager.insertJob(job1, id -> {
-            job1.setId(id);
-        });
-
-        // Insert/Update another job offer for comparison
-        jobManager.updateJob(job2, id -> {
-            job2.setId(id);
-        });
-
         comparisonManager.compareTwoJobs(job1.getId(), job2.getId(), jobComparisonResult -> {
             assertTrue("Job2 should have higher score than job offer",jobComparisonResult.job2Score()>jobComparisonResult.job1Score());
         });
