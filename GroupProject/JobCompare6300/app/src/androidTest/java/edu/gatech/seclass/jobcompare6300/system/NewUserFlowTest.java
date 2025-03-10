@@ -41,10 +41,10 @@ public class NewUserFlowTest {
     /**  Test 1: Add a Job Offer Successfully */
     @Test
     public void testAddJobOffer() {
-        // 1. Navigate to "Enter Job Offer"
+        // 1. navigate to "Enter Job Offer"
         onView(withId(R.id.btn_enter_job_offer)).check(matches(isDisplayed())).perform(click());
 
-        // 2. Fill in job offer details
+        // 2. fill in job offer details
         onView(withId(R.id.title)).perform(replaceText("Job Offer Test Title"));
         onView(withId(R.id.company)).perform(replaceText("Test Company"));
         onView(withId(R.id.location)).perform(replaceText("MTV, CA"));
@@ -56,12 +56,12 @@ public class NewUserFlowTest {
         onView(withId(R.id.employee_discount)).perform(replaceText("100"));
         onView(withId(R.id.child_adoption)).perform(replaceText("100"));
 
-        // 3. Tap "Save"
+        // 3. save button
         onView(withId(R.id.btn_save))
                 .check(matches(isDisplayed()))
                 .perform(click());
 
-        // 4. Ensure we return to MainActivity
+        // 4.return to MainActivity
         onView(withId(R.id.btn_compare_job_offers))
                 .check(matches(isDisplayed()));
     }
@@ -69,6 +69,7 @@ public class NewUserFlowTest {
     /**  Test 2: Compare Jobs */
     @Test
     public void testCompareJobs() {
+
         // 1. click "Compare Jobs"
         onView(withId(R.id.btn_compare_job_offers)).check(matches(isDisplayed())).perform(click());
 

@@ -79,13 +79,13 @@ public class CompareJobActivityTest {
 
     @Test
     public void testCompareButtonLaunchesResultActivity() {
-        // The onData() matcher will target items in the adapter that are of type Job.
+        onView(withId(R.id.job_offers_list)).check(matches(isDisplayed()));
         onData(instanceOf(Job.class)).atPosition(0).perform(click());
         onData(instanceOf(Job.class)).atPosition(1).perform(click());
 
         onView(withId(R.id.btn_compare)).perform(click());
         // verify that  CompareResultActivity can be launched
-        intended(hasComponent(CompareResultActivityTest.class.getName()));
+        intended(hasComponent(CompareResultActivity.class.getName()));
     }
 
 
