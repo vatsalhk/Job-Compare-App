@@ -19,11 +19,12 @@ public class ToastMatcher extends TypeSafeMatcher<Root> {
         description.appendText("is toast");
     }
 
+
     @Override
     public boolean matchesSafely(Root root) {
         int type = root.getWindowLayoutParams().get().type;
 
-        if (type == WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY)  {
+        if (type == WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY) {
 
             IBinder windowToken = root.getDecorView().getWindowToken();
             IBinder appToken = root.getDecorView().getApplicationWindowToken();
@@ -32,6 +33,7 @@ public class ToastMatcher extends TypeSafeMatcher<Root> {
         return false;
     }
 }
+
 
 
 
