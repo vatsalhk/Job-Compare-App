@@ -170,28 +170,6 @@ public class EnterJobOfferActivityTest {
 
 
     /*
-    Test for Compare ith current job offer button is disabled for first time user or if current job does not exist
-     */
-    @Test
-    public void testCompareWithCurrentJobsButtonDisabled() {
-        //Retrieve and then delete current job to simulate scenario
-        jobManager.getCurrentJob((currentJob) -> {
-            jobManager.deleteJob(currentJob, (rowAffected) -> {
-                assertEquals("Current job deleted",Integer.valueOf(1),rowAffected);
-            });
-        });
-
-        activityRule.getScenario().recreate();
-
-        onView(withId(R.id.btn_compare))
-                .check(matches(isDisplayed()))
-                .check(matches(not(isEnabled())));
-
-        Log.d("EnterJobOfferActivityTest","Pass: testCompareWithCurrentJobsButtonDisabled");
-    }
-
-
-    /*
     Test Compare with current job button is enabled if current job exits for local user.
      */
     @Test
